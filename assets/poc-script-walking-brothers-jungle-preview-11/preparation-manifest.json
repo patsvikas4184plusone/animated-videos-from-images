@@ -1,0 +1,55 @@
+{
+  "segmentation_model": "/home/azureuser/code/poc/poc/photosynthesis-animation-1/models/u2netp.onnx",
+  "voice_model": "/home/azureuser/code/poc/poc/caricature-to-speech/models/piper/en_US-lessac-medium.onnx",
+  "audio_notice": "Synthetic preview speech, two layered TTS laughter approximations, and procedural forest ambience. Not recorded children or a natural laughter model.",
+  "recipe": {
+    "layers": [
+      {
+        "sources": [
+          "images/forest-image1-tree1-smiling1-brothers1-walk-01.png",
+          "images/forest-image1-tree1-smiling1-brothers1-walk-05.png",
+          "images/forest-image1-tree1-smiling1-brothers1-walk-05.5.png",
+          "images/forest-image1-tree1-smiling1-brothers1-walk-06.png"
+        ],
+        "targets": [
+          "layers/walk-01.png",
+          "layers/walk-05.png",
+          "layers/walk-05.5.png",
+          "layers/walk-06.png"
+        ],
+        "crop": [
+          250,
+          520,
+          665,
+          1140
+        ],
+        "stable_upper_pixels": 340,
+        "reference_size": [840, 1260]
+      }
+    ],
+    "audio": [
+      {
+        "kind": "synthetic_forest",
+        "file": "audio/forest-ambience.wav",
+        "duration_seconds": 10,
+        "seed": 42
+      },
+      {
+        "kind": "synthetic_giggles",
+        "file": "audio/brothers-giggling.wav",
+        "text": "He he he. Ha ha ha.",
+        "duration_seconds": 2,
+        "length_scale": 0.7,
+        "pitch": 1.25
+      },
+      {
+        "kind": "piper",
+        "file": "audio/younger-brother-question.wav",
+        "text": "Anna, who gives food to the trees in the forest?",
+        "duration_seconds": 5,
+        "length_scale": 0.95,
+        "pitch": 1.16
+      }
+    ]
+  }
+}
