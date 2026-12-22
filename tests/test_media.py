@@ -548,24 +548,23 @@ class PipelineTests(unittest.TestCase):
         self.assertNotEqual(raw(1), raw(2))
         self.assertEqual(self.data["shots"][0]["layers"][0]["frame_images"], frames)
 
-    def test_poc_heads_lift_toward_tree_independently_of_camera(self):
+    def test_heads_lift_and_hold_independently_of_camera(self):
         project = Path(__file__).resolve().parents[1]
         module = project / "src/animated_videos/blender"
-        script = project / "script/poc-script-walking-brothers-jungle-preview-11.json"
         expression = f"""
-import sys, json
-from pathlib import Path
+import sys
 sys.path.insert(0, {str(module)!r})
 import numpy as np
-from layered_scene import draw_layer, load_pixels
-script = Path({str(script)!r})
-data = json.loads(script.read_text())
-root = (script.parent / data['asset_root']).resolve()
-scene = data['shots'][2]
-for layer in scene['layers'][2:]:
-    source = load_pixels(str(root / layer['image']))
+from layered_scene import draw_layer
+source = np.zeros((100, 80, 4), dtype=np.float32)
+source[10:90, 10:70] = 1
+for x in (.4, .7):
+    layer = {{'image': 'synthetic-head', 'center': [x, .6], 'height': .2,
+              'pivot': [.5, 1],
+              'reaction': {{'start_frame': 10, 'end_frame': 20,
+                           'angle_degrees': 0, 'scale_y': 1.2, 'lean_x': -.2}}}}
     images = []
-    for frame in (264, layer['reaction']['end_frame'], 384):
+    for frame in (9, 20, 24):
         canvas = np.zeros((1080, 720, 4), dtype=np.float32)
         draw_layer(canvas, source, layer, frame)
         images.append(canvas)

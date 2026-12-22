@@ -16,6 +16,16 @@ python3 forest-story-project/script/create_complete_forest_story.py \
 Latest video:
 `forest-story-project/renders/forest-brothers-lowered-eyes-v9/video.mp4`.
 
+Run the current tests from the repository root:
+
+```bash
+python3 -m unittest discover -s tests -q
+```
+
+Tests use the retained opening project and synthetic media fixtures, not the
+recycled previews. Media integration tests require Blender, FFmpeg and FFprobe;
+tests requiring unavailable tools are skipped.
+
 The sections below are historical development notes. Commands referring to
 the recycled folders are no longer current; use the project README above.
 
