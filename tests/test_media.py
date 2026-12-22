@@ -377,6 +377,216 @@ class PipelineTests(unittest.TestCase):
         cut = render(script, visual_only=True, output_root=self.root / "outputs")
         self.assertEqual(original, (cut.parent / "forest" / "000007.png").read_bytes())
 
+    def test_layered_scene_helpers_ease_reactions_and_follow_audio_silence(self):
+        module = Path(__file__).resolve().parents[1] / "src/animated_videos/blender"
+        expression = (
+            f"import sys; sys.path.insert(0, {str(module)!r}); "
+            "from layered_scene import ease, draw_layer, speech_levels; import numpy as np; "
+            "values=[ease(i/100) for i in range(101)]; "
+            "assert values[0]==0 and values[-1]==1; "
+            "assert all(a<=b for a,b in zip(values,values[1:])); "
+            "assert values[1]<0.00002 and 1-values[-2]<0.00002; "
+            f"levels=speech_levels({{'file': {str(self.root / 'line.wav')!r}, 'start_frame': 1}}, 24, 24); "
+            "assert levels[:3].max()>0; assert np.all(levels[3:]==0); "
+            "source=np.zeros((40,40,4),dtype=np.float32); source[5:15,10:30]=[1,0,0,1]; "
+            "layer={'center':[.5,.5],'height':.5,'pivot':[.5,.5],"
+            "'reaction':{'start_frame':9,'end_frame':18,'angle_degrees':-10,'scale_y':.9}}; "
+            "a=np.zeros((96,64,4),dtype=np.float32); b=a.copy(); c=a.copy(); d=a.copy(); "
+            "draw_layer(a,source,layer,1); draw_layer(b,source,layer,9); "
+            "draw_layer(c,source,layer,18); draw_layer(d,source,layer,24); "
+            "assert np.array_equal(a,b); assert not np.array_equal(a,c); "
+            "assert np.array_equal(c,d); assert not c[60:,:,:3].any()"
+        )
+        subprocess.run(
+            [BLENDER, "--background", "--factory-startup", "--threads", "4",
+             "--python-exit-code", "1", "--python-expr", expression],
+            check=True, capture_output=True,
+        )
+
+    def test_layered_scene_transition_reactions_and_speech(self):
+        png(self.root / "head.png", (0, 0, 255), transparent=True)
+        self.data["shots"] = [
+            {"id": "opening", "mode": "still", "image": "one.png",
+             "start_frame": 1, "end_frame": 6},
+            {
+                "id": "reaction", "mode": "layered_scene", "background": "two.png",
+                "start_frame": 7, "end_frame": 24, "transition_frames": 4,
+                "camera": {"start": [0.5, 0.5, 1], "end": [0.49, 0.49, 1.06]},
+                "layers": [
+                    {"image": "head.png", "center": [0.6, 0.7], "height": 0.4,
+                     "pivot": [0.5, 0.8],
+                     "reaction": {"start_frame": 9, "end_frame": 18,
+                                  "angle_degrees": -10, "scale_y": 0.9}}
+                ],
+                "speech": {"file": "line.wav", "start_frame": 9,
+                           "region": [0.5, 0.5, 0.1, 0.1], "strength_pixels": 4},
+            },
+        ]
+        self.data["audio_tracks"][0].update(start_seconds=8 / 24, duration_seconds=0.2)
+        script = self.root / "reaction.json"
+        script.write_text(json.dumps(self.data))
+        target = render(script, output_root=self.root / "outputs")
+        def raw(frame):
+            return subprocess.run(
+                [FFMPEG, "-v", "error", "-i",
+                 str(target.parent / "frames" / f"{frame:06d}.png"),
+                 "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                check=True, capture_output=True,
+            ).stdout
+        self.assertEqual(raw(6), raw(7), "Transition must begin at the preceding composition")
+        self.assertNotEqual(raw(7), raw(10))
+        self.assertNotEqual(raw(10), raw(24))
+        self.assertTrue((target.parent / "reaction" / "000024.png").is_file())
+        self.assertTrue((target.parent / "shot-000007.blend").is_file())
+        self.assertEqual(self.data["shots"][1]["layers"][0]["image"], "head.png",
+                         "Runner must not mutate script data when resolving nested assets")
+        self.data["shots"][1]["layers"][0]["image"] = "one.png"
+        script.write_text(json.dumps(self.data))
+        with self.assertRaisesRegex(ValueError, "Command failed"):
+            render(script, output_root=self.root / "outputs")
+
+    def test_face_reveal_changes_only_its_feathered_region(self):
+        png(self.root / "head.png", (255, 255, 0), transparent=True)
+        self.data["shots"] = [
+            {"id": "opening", "mode": "still", "image": "one.png",
+             "start_frame": 1, "end_frame": 6},
+            {"id": "reveal", "mode": "layered_scene", "background": "one.png",
+             "start_frame": 7, "end_frame": 24,
+             "camera": {"start": [0.5, 0.5, 1], "end": [0.5, 0.5, 1]},
+             "face_reveal": {"image": "two.png", "region": [0.5, 0.4, 0.15, 0.15],
+                             "start_frame": 9, "end_frame": 18},
+             "layers": [{"image": "head.png", "center": [0.8, 0.8], "height": 0.2,
+                         "pivot": [0.5, 0.5]}]},
+        ]
+        script = self.root / "face-reveal.json"
+        script.write_text(json.dumps(self.data))
+        target = render(script, visual_only=True, output_root=self.root / "outputs")
+
+        def raw(frame):
+            return subprocess.run(
+                [FFMPEG, "-v", "error", "-i",
+                 str(target.parent / "frames" / f"{frame:06d}.png"),
+                 "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                check=True, capture_output=True,
+            ).stdout
+
+        before, during, after = (raw(frame) for frame in (9, 14, 18))
+        center = (38 * 64 + 32) * 3
+        self.assertGreater(before[center + 1], during[center + 1])
+        self.assertGreater(during[center + 1], after[center + 1])
+        self.assertGreater(after[center + 2], during[center + 2])
+        for y in range(96):
+            for x in range(64):
+                if ((x / 64 - 0.5) / 0.15) ** 2 + ((y / 96 - 0.4) / 0.15) ** 2 >= 1:
+                    pixel = (y * 64 + x) * 3
+                    self.assertEqual(before[pixel:pixel + 3], after[pixel:pixel + 3])
+        self.assertEqual(raw(18), raw(24))
+
+    def test_layered_scene_environment_is_opt_in_and_uses_global_time(self):
+        png(self.root / "head.png", (255, 255, 0), transparent=True)
+        self.data["environment"] = {
+            "wind": {"mode": "leaf_flutter", "amplitude_pixels": 0,
+                     "period_seconds": 4, "regions": [[0.3, 0.2, 0.1, 0.1]]},
+            "birds": [{"start_frame": 1, "end_frame": 24, "start": [0.2, 0.3],
+                       "end": [0.8, 0.3], "width": 0.05, "flap_hz": 2, "phase": 0}],
+            "breeze_leaves": [{"start_frame": 1, "end_frame": 24,
+                              "start": [0.3, 0.3], "end": [0.6, 0.6],
+                              "width": 0.035, "phase": 1}],
+        }
+        self.data["shots"] = [{
+            "id": "forest-scene", "mode": "layered_scene", "background": "one.png",
+            "start_frame": 1, "end_frame": 24, "animate_environment": True,
+            "camera": {"start": [0.5, 0.5, 1], "end": [0.5, 0.5, 1]},
+            "layers": [{"image": "head.png", "center": [0.8, 0.8], "height": 0.2,
+                        "pivot": [0.5, 0.5]}],
+        }]
+        script = self.root / "forest-scene.json"
+        script.write_text(json.dumps(self.data))
+        target = render(script, visual_only=True, output_root=self.root / "outputs")
+
+        def raw(frame):
+            return subprocess.run(
+                [FFMPEG, "-v", "error", "-i",
+                 str(target.parent / "frames" / f"{frame:06d}.png"),
+                 "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                check=True, capture_output=True,
+            ).stdout
+
+        first, middle, last = (raw(frame) for frame in (1, 12, 24))
+        self.assertNotEqual(first, middle)
+        self.assertEqual(first, last, "Particles fade at their global endpoints")
+        self.data["shots"][0]["animate_environment"] = False
+        script.write_text(json.dumps(self.data))
+        target = render(script, visual_only=True, output_root=self.root / "outputs")
+        self.assertEqual(raw(1), raw(12))
+
+    def test_layered_scene_streams_the_exact_frame_image_without_mutating_sources(self):
+        png(self.root / "head-one.png", (0, 0, 255), transparent=True)
+        png(self.root / "head-two.png", (255, 255, 0), transparent=True)
+        frames = ["head-one.png", "head-two.png"] * 12
+        self.data["shots"] = [{
+            "id": "frame-layers", "mode": "layered_scene", "background": "one.png",
+            "start_frame": 1, "end_frame": 24,
+            "camera": {"start": [.5, .5, 1], "end": [.5, .5, 1]},
+            "layers": [{"image": frames[0], "frame_images": frames.copy(),
+                        "center": [.5, .5], "height": .6, "pivot": [.5, .5]}],
+        }]
+        script = self.root / "frame-layers.json"
+        script.write_text(json.dumps(self.data))
+        target = render(script, visual_only=True, output_root=self.root / "outputs")
+
+        def raw(frame):
+            return subprocess.run(
+                [FFMPEG, "-v", "error", "-i",
+                 str(target.parent / "frames" / f"{frame:06d}.png"),
+                 "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                check=True, capture_output=True,
+            ).stdout
+
+        self.assertEqual(raw(1), raw(3))
+        self.assertEqual(raw(2), raw(24))
+        self.assertNotEqual(raw(1), raw(2))
+        self.assertEqual(self.data["shots"][0]["layers"][0]["frame_images"], frames)
+
+    def test_poc_heads_lift_toward_tree_independently_of_camera(self):
+        project = Path(__file__).resolve().parents[1]
+        module = project / "src/animated_videos/blender"
+        script = project / "script/poc-script-walking-brothers-jungle-preview-11.json"
+        expression = f"""
+import sys, json
+from pathlib import Path
+sys.path.insert(0, {str(module)!r})
+import numpy as np
+from layered_scene import draw_layer, load_pixels
+script = Path({str(script)!r})
+data = json.loads(script.read_text())
+root = (script.parent / data['asset_root']).resolve()
+scene = data['shots'][2]
+for layer in scene['layers'][2:]:
+    source = load_pixels(str(root / layer['image']))
+    images = []
+    for frame in (264, layer['reaction']['end_frame'], 384):
+        canvas = np.zeros((1080, 720, 4), dtype=np.float32)
+        draw_layer(canvas, source, layer, frame)
+        images.append(canvas)
+    def bounds(image):
+        rows, cols = np.nonzero(image[:,:,:3].max(axis=2) > 0.05)
+        return rows.min(), cols.min(), rows.mean(), cols.mean()
+    initial, raised = bounds(images[0]), bounds(images[1])
+    assert initial[0] - raised[0] >= 5, (layer['image'], initial, raised)
+    assert initial[2] - raised[2] >= 2, (layer['image'], initial, raised)
+    assert initial[3] - raised[3] >= 9, (layer['image'], initial, raised)
+    assert np.array_equal(images[1], images[2]), 'Listening pose must hold'
+    print(layer['image'], 'top rise:', initial[0]-raised[0],
+          'center rise:', initial[2]-raised[2], 'turn left:', initial[3]-raised[3])
+"""
+        result = subprocess.run(
+            [BLENDER, "--background", "--factory-startup", "--threads", "4",
+             "--python-exit-code", "1", "--python-expr", expression],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_edge_leaf_flutter_moves_both_sides_without_moving_center(self):
         png(self.root / "edge-leaves.png", (0, 255, 0), textured=True)
         self.settings.update(width=256, height=384)

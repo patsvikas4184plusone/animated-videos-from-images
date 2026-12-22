@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "soundFile": "11-tree.wav",
+    "duration": 4.44
+  },
+  "mouthCues": [
+    {
+      "start": 0.0,
+      "end": 0.03,
+      "value": "X"
+    },
+    {
+      "start": 0.03,
+      "end": 0.08,
+      "value": "B"
+    },
+    {
+      "start": 0.08,
+      "end": 0.13,
+      "value": "C"
+    },
+    {
+      "start": 0.13,
+      "end": 0.62,
+      "value": "F"
+    },
+    {
+      "start": 0.62,
+      "end": 0.98,
+      "value": "X"
+    },
+    {
+      "start": 0.98,
+      "end": 1.08,
+      "value": "B"
+    },
+    {
+      "start": 1.08,
+      "end": 1.15,
+      "value": "C"
+    },
+    {
+      "start": 1.15,
+      "end": 1.22,
+      "value": "H"
+    },
+    {
+      "start": 1.22,
+      "end": 1.5,
+      "value": "C"
+    },
+    {
+      "start": 1.5,
+      "end": 1.64,
+      "value": "F"
+    },
+    {
+      "start": 1.64,
+      "end": 1.71,
+      "value": "C"
+    },
+    {
+      "start": 1.71,
+      "end": 1.78,
+      "value": "E"
+    },
+    {
+      "start": 1.78,
+      "end": 1.87,
+      "value": "A"
+    },
+    {
+      "start": 1.87,
+      "end": 1.94,
+      "value": "C"
+    },
+    {
+      "start": 1.94,
+      "end": 2.28,
+      "value": "B"
+    },
+    {
+      "start": 2.28,
+      "end": 2.35,
+      "value": "G"
+    },
+    {
+      "start": 2.35,
+      "end": 2.63,
+      "value": "F"
+    },
+    {
+      "start": 2.63,
+      "end": 2.7,
+      "value": "B"
+    },
+    {
+      "start": 2.7,
+      "end": 2.77,
+      "value": "C"
+    },
+    {
+      "start": 2.77,
+      "end": 2.98,
+      "value": "H"
+    },
+    {
+      "start": 2.98,
+      "end": 3.26,
+      "value": "B"
+    },
+    {
+      "start": 3.26,
+      "end": 3.33,
+      "value": "F"
+    },
+    {
+      "start": 3.33,
+      "end": 3.4,
+      "value": "E"
+    },
+    {
+      "start": 3.4,
+      "end": 3.47,
+      "value": "B"
+    },
+    {
+      "start": 3.47,
+      "end": 3.54,
+      "value": "E"
+    },
+    {
+      "start": 3.54,
+      "end": 3.68,
+      "value": "F"
+    },
+    {
+      "start": 3.68,
+      "end": 3.76,
+      "value": "A"
+    },
+    {
+      "start": 3.76,
+      "end": 3.84,
+      "value": "C"
+    },
+    {
+      "start": 3.84,
+      "end": 3.91,
+      "value": "B"
+    },
+    {
+      "start": 3.91,
+      "end": 3.98,
+      "value": "G"
+    },
+    {
+      "start": 3.98,
+      "end": 4.26,
+      "value": "F"
+    },
+    {
+      "start": 4.26,
+      "end": 4.33,
+      "value": "B"
+    },
+    {
+      "start": 4.33,
+      "end": 4.44,
+      "value": "X"
+    }
+  ],
+  "source_audio_sha256": "a3da9836cfc0bead030b60b4c3b8c90fe41d23e0fc93fbb74e578fb9a731cbf1"
+}

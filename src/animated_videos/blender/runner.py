@@ -1,5 +1,6 @@
 """Translate validated shots into a reproducible Blender render plan."""
 
+import copy
 import json
 from pathlib import Path
 
@@ -10,13 +11,25 @@ from ..prerequisites import run_logged
 def render_shots(root, data, mapping, run_dir, blender):
     shots = []
     for source in data["shots"]:
-        shot = dict(source)
+        shot = copy.deepcopy(source)
         if shot["mode"] == "still":
             shot["image"] = mapping[str(asset_path(root, shot["image"]))]
         elif shot["mode"] in {"pose_sequence", "layered_walk"}:
             shot["poses"] = [mapping[str(asset_path(root, p))] for p in shot["poses"]]
             if shot["mode"] == "layered_walk":
                 shot["background"] = mapping[str(asset_path(root, shot["background"]))]
+        elif shot["mode"] == "layered_scene":
+            shot["background"] = mapping[str(asset_path(root, shot["background"]))]
+            if "face_reveal" in shot:
+                reveal = shot["face_reveal"]
+                reveal["image"] = mapping[str(asset_path(root, reveal["image"]))]
+            for layer in shot["layers"]:
+                layer["image"] = mapping[str(asset_path(root, layer["image"]))]
+                if "frame_images" in layer:
+                    layer["frame_images"] = [
+                        mapping[str(asset_path(root, name))] for name in layer["frame_images"]]
+            if "speech" in shot:
+                shot["speech"]["file"] = str(asset_path(root, shot["speech"]["file"]))
         else:
             shot["blend_file"] = str(asset_path(root, shot["blend_file"]))
         shots.append(shot)

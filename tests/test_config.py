@@ -1,8 +1,10 @@
 import copy
 import json
+import math
 import sys
 import tempfile
 import unittest
+import wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -28,13 +30,14 @@ class ConfigTests(unittest.TestCase):
         self.path.write_text(json.dumps(self.data))
         return load_script(self.path)
 
-    def test_poc_has_exact_ten_second_coverage_and_required_assets(self):
+    def test_poc_uses_same_forest_throughout_and_reveals_face_locally(self):
         _, root, data = load_script(POC)
         validate_assets(root, data)
         self.assertEqual(data["shots"][0]["start_frame"], 1)
-        self.assertEqual(data["shots"][-1]["end_frame"], 240)
+        self.assertEqual(data["shots"][1]["end_frame"], 240)
+        self.assertEqual(data["shots"][-1]["end_frame"], 384)
         self.assertEqual(data["output"], {
-            "duration_seconds": 10, "fps": 24, "width": 720, "height": 1080})
+            "duration_seconds": 16, "fps": 24, "width": 720, "height": 1080})
         shot = data["shots"][1]
         self.assertEqual(shot["mode"], "layered_walk")
         self.assertEqual(len(shot["poses"]), 4)
@@ -43,10 +46,24 @@ class ConfigTests(unittest.TestCase):
         self.assertTrue(shot["footstep_dust"])
         self.assertTrue(shot["footstep_leaves"])
         self.assertEqual(shot["motion"], {
-            "start": [0.56, 1.48, 0.46],
-            "keyframes": [{"frame": 156, "position": [0.56, 0.94, 0.46]}],
-            "end": [0.554, 0.908, 0.434]})
-        self.assertEqual(data["audio_tracks"][-1]["start_seconds"], 5)
+            "start": [0.72, 1.38, 0.36],
+            "keyframes": [{"frame": 156, "position": [0.74, 0.96, 0.32]}],
+            "end": [0.75, 0.90, 0.30]})
+        self.assertEqual(data["audio_tracks"][1]["start_seconds"], 5)
+        scene = data["shots"][2]
+        self.assertEqual(scene["start_frame"], 241)
+        self.assertEqual(scene["transition_frames"], 12)
+        self.assertEqual(data["shots"][0]["image"], "images/forest-image1-tree1.svg")
+        self.assertEqual(shot["background"], data["shots"][0]["image"])
+        self.assertEqual(scene["background"], shot["background"])
+        self.assertEqual(scene["face_reveal"]["image"], "images/forest-image1-tree1-smiling1.svg")
+        self.assertEqual(scene["speech"]["start_frame"], 265)
+        self.assertEqual(scene["layers"][2]["reaction"]["start_frame"], 265)
+        self.assertEqual(scene["layers"][3]["reaction"]["start_frame"], 267)
+        for layer in scene["layers"][2:]:
+            self.assertGreater(layer["reaction"]["scale_y"], 1.1)
+            self.assertLessEqual(layer["reaction"]["lean_x"], -0.18)
+        self.assertEqual(data["audio_tracks"][-1]["start_seconds"], 11)
 
     def test_poc_uses_small_leaf_patches_not_full_image_flutter(self):
         wind = self.data["environment"]["wind"]
@@ -68,6 +85,138 @@ class ConfigTests(unittest.TestCase):
         self.data["asset_root"] = "local-assets"
         _, root, _ = self.load()
         self.assertEqual(root, self.path.parent / "local-assets")
+
+    def test_widescreen_project_is_separate_and_retains_scene_environment(self):
+        _, root, data = load_script(
+            ROOT / "script/poc-script-walking-brothers-forest-widescreen-preview-12.json")
+        validate_assets(root, data)
+        self.assertIn("widescreen", root.name)
+        self.assertNotEqual(root, Path(self.data["asset_root"]))
+        self.assertEqual(data["output"], {
+            "duration_seconds": 16, "fps": 24, "width": 1920, "height": 1080})
+        self.assertTrue(data["shots"][-1]["animate_environment"])
+        self.assertNotIn("animate_environment", self.data["shots"][-1])
+
+    def test_scene_environment_opt_in_requires_boolean_and_environment(self):
+        self.data["shots"][-1]["animate_environment"] = "true"
+        with self.assertRaisesRegex(ValueError, "must be boolean"):
+            self.load()
+        self.data["shots"][-1]["animate_environment"] = True
+        self.load()
+        del self.data["environment"]
+        with self.assertRaisesRegex(ValueError, "requires a script environment"):
+            self.load()
+
+    def test_widescreen13_uses_latest_poses_and_requested_speed_ratios(self):
+        _, root, data = load_script(
+            ROOT / "script/poc-script-walking-brothers-forest-widescreen-preview-13.json")
+        _, old_root, old = load_script(
+            ROOT / "script/poc-script-walking-brothers-forest-widescreen-preview-12.json")
+        validate_assets(root, data)
+        self.assertNotEqual(root, old_root)
+        self.assertEqual(data["output"]["duration_seconds"], 20)
+        walk, old_walk = data["shots"][1], old["shots"][1]
+        self.assertEqual(old_walk["hold_frames"] / walk["hold_frames"], .8)
+        self.assertEqual((old_walk["end_frame"] - old_walk["start_frame"] + 1) /
+                         (walk["end_frame"] - walk["start_frame"] + 1), .8)
+        look, stopped = data["shots"][2:]
+        self.assertIn("look-up-continuity", look["layers"][0]["image"])
+        self.assertIn("stopped-looking-at-tree", stopped["layers"][0]["image"])
+        self.assertEqual(look["layers"][0]["center"], stopped["layers"][0]["center"])
+        self.assertEqual(look["layers"][0]["center"][0], walk["motion"]["end"][0])
+        self.assertEqual(look["layers"][0]["height"], walk["motion"]["end"][2])
+        self.assertEqual(stopped["speech"]["start_frame"], 325)
+        for track, original in zip(data["audio_tracks"][1:], old["audio_tracks"][1:]):
+            with wave.open(str(root / track["file"]), "rb") as stream:
+                duration = stream.getnframes() / stream.getframerate()
+            with wave.open(str(old_root / original["file"]), "rb") as stream:
+                original_duration = stream.getnframes() / stream.getframerate()
+            self.assertAlmostEqual(duration, original_duration / .9, delta=.06)
+            self.assertGreaterEqual(track["duration_seconds"], duration)
+            self.assertLessEqual(track["start_seconds"] + track["duration_seconds"], 20)
+
+    def test_widescreen14_reacts_after_speech_and_pins_stance_contacts(self):
+        _, root, data = load_script(
+            ROOT / "script/poc-script-walking-brothers-forest-widescreen-preview-14.json")
+        validate_assets(root, data)
+        scene, = data["shots"]
+        frames = scene["layers"][0]["frame_images"]
+        self.assertEqual(len(frames), 432)
+        self.assertEqual(data["output"]["duration_seconds"], 18)
+        self.assertEqual(data["audio_tracks"][2]["start_seconds"], 10)
+        self.assertEqual(scene["speech"]["start_frame"], 241)
+        manifest = json.loads((root / "preparation-manifest.json").read_text())
+        self.assertGreater(manifest["look_start_seconds"], manifest["speech_start_seconds"])
+        standing = (root / frames[144]).read_bytes()
+        self.assertEqual(standing, (root / frames[240]).read_bytes())
+        self.assertEqual(standing, (root / frames[249]).read_bytes())
+        self.assertNotEqual(standing, (root / frames[263]).read_bytes())
+        phases = {51: 0, 105: .5, 207: .12, 258: .62}
+        contacts = {}
+        for frame, x, world_x, world_y in manifest["gait"]["world_space_contacts"]:
+            cycle = math.floor((frame - 1) / 24 / 1.5 + phases[x])
+            key = (x, cycle)
+            if key in contacts:
+                self.assertEqual(contacts[key], (world_x, world_y))
+            contacts[key] = (world_x, world_y)
+        self.assertGreater(len(contacts), 8)
+
+    def test_widescreen15_opens_on_forest_and_uses_larger_original_characters(self):
+        _, root, data = load_script(
+            ROOT / "script/poc-script-walking-brothers-forest-widescreen-preview-15.json")
+        validate_assets(root, data)
+        opening, walk, response = data["shots"]
+        self.assertEqual(opening["mode"], "still")
+        self.assertEqual((opening["start_frame"], opening["end_frame"]), (1, 48))
+        self.assertNotIn("layers", opening)
+        self.assertEqual(walk["start_frame"], 49)
+        self.assertEqual(walk["hold_frames"], 6)
+        self.assertGreaterEqual(walk["motion"]["end"][2], .43)
+        self.assertGreater(walk["motion"]["start"][1] - walk["motion"]["start"][2], 1)
+        previous = ROOT / "assets/poc-script-walking-brothers-forest-widescreen-preview-13"
+        for name in walk["poses"]:
+            self.assertEqual((root / name).read_bytes(), (previous / name).read_bytes())
+        self.assertEqual(response["speech"]["start_frame"], 217)
+        frames = response["layers"][1]["frame_images"]
+        self.assertEqual(len(frames), 192)
+        self.assertEqual((root / frames[0]).read_bytes(), (root / frames[35]).read_bytes())
+        self.assertNotEqual((root / frames[0]).read_bytes(), (root / frames[48]).read_bytes())
+        self.assertEqual(data["audio_tracks"][2]["start_seconds"], 9)
+
+    def test_widescreen16_slows_entrance_and_keeps_stop_endpoints_continuous(self):
+        _, root, data = load_script(
+            ROOT / "script/poc-script-walking-brothers-forest-widescreen-preview-16.json")
+        _, old_root, old = load_script(
+            ROOT / "script/poc-script-walking-brothers-forest-widescreen-preview-15.json")
+        validate_assets(root, data)
+        opening, walk, response = data["shots"]
+        self.assertEqual(data["output"]["duration_seconds"], 19)
+        self.assertEqual(opening, old["shots"][0])
+        self.assertEqual(walk["hold_frames"], old["shots"][1]["hold_frames"])
+        self.assertEqual(walk["motion"]["end"], old["shots"][1]["motion"]["end"])
+        self.assertEqual(response["layers"][1]["center"], old["shots"][2]["layers"][1]["center"])
+        self.assertEqual(response["layers"][1]["height"], old["shots"][2]["layers"][1]["height"])
+        at_145 = next(key["position"] for key in walk["motion"]["keyframes"]
+                      if key["frame"] == 145)
+        self.assertEqual(at_145, [.535, 1.06, .49])
+        self.assertEqual(walk["end_frame"], 264)
+        frames = response["layers"][1]["frame_images"]
+        self.assertEqual((root / frames[0]).read_bytes(), (root / "layers/walk-06.png").read_bytes())
+        self.assertEqual((root / frames[-1]).read_bytes(),
+                         (old_root / old["shots"][2]["layers"][1]["frame_images"][-1]).read_bytes())
+        self.assertEqual(response["speech"]["start_frame"], 289)
+        self.assertEqual(data["audio_tracks"][2]["start_seconds"], 12)
+
+    def test_layer_frame_images_requires_exact_count_pngs_and_contained_paths(self):
+        layer = self.data["shots"][-1]["layers"][0]
+        for value in ([], "frames.png", ["layer.png"] * 143,
+                      ["layer.jpg"] * 144, ["../layer.png"] * 144):
+            with self.subTest(value=str(value)[:50]):
+                layer["frame_images"] = value
+                with self.assertRaises(ValueError):
+                    self.load()
+        layer["frame_images"] = ["layers/frame.png"] * 144
+        self.load()
 
     def test_rejects_bad_settings(self):
         for field, value in [
@@ -131,8 +280,8 @@ class ConfigTests(unittest.TestCase):
             shot[field] = original
 
     def test_rejects_audio_overrun_and_looped_dialogue(self):
-        track = self.data["audio_tracks"][-1]
-        track["start_seconds"] = 6
+        track = self.data["audio_tracks"][1]
+        track["start_seconds"] = 12
         with self.assertRaisesRegex(ValueError, "extends"):
             self.load()
         track["start_seconds"] = 5
@@ -187,7 +336,7 @@ class ConfigTests(unittest.TestCase):
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 self.load()
         for field, value in [
-            ("end_frame", 241), ("start_frame", 160), ("width", 0.2),
+            ("end_frame", 385), ("start_frame", 160), ("width", 0.2),
             ("phase", float("nan")), ("start", [0.2]), ("flap_hz", True),
         ]:
             self.data = copy.deepcopy(original)
@@ -227,11 +376,45 @@ class ConfigTests(unittest.TestCase):
     def test_rejects_invalid_breeze_leaves(self):
         original = copy.deepcopy(self.data)
         for field, value in (("width", 0.1), ("start_frame", 0),
-                             ("end_frame", 241), ("phase", float("nan")),
+                             ("end_frame", 385), ("phase", float("nan")),
                              ("start", [0.2]), ("end", [1.1, 0.5])):
             self.data = copy.deepcopy(original)
             self.data["environment"]["breeze_leaves"][0][field] = value
             with self.subTest(field=field), self.assertRaises(ValueError):
+                self.load()
+
+    def test_rejects_invalid_layered_scene(self):
+        original = copy.deepcopy(self.data)
+        cases = [
+            ("camera", {"start": [0.2, 0.5, 1], "end": [0.5, 0.5, 1.1]}),
+            ("camera", {"start": [0.5, 0.5], "end": [0.5, 0.5, 1.1]}),
+            ("layers", []), ("transition_frames", 1), ("transition_frames", 145),
+        ]
+        for field, value in cases:
+            self.data = copy.deepcopy(original)
+            self.data["shots"][2][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.load()
+        for field, value in (("start_frame", 240), ("end_frame", 385),
+                             ("angle_degrees", 30), ("scale_y", 0.1),
+                             ("lean_x", -0.51), ("lean_x", 0.51)):
+            self.data = copy.deepcopy(original)
+            self.data["shots"][2]["layers"][2]["reaction"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.load()
+        for field, value in (("file", "audio/other.wav"), ("start_frame", 266),
+                             ("region", [0.4, 0.5]), ("strength_pixels", 20)):
+            self.data = copy.deepcopy(original)
+            self.data["shots"][2]["speech"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.load()
+        for field, value in (("image", "../outside.svg"), ("start_frame", 240),
+                             ("end_frame", 385), ("region", [0.4, 0.5]),
+                             ("region", [0.01, 0.5, 0.1, 0.1]),
+                             ("region", [0.5, 0.5, 0, 0.1])):
+            self.data = copy.deepcopy(original)
+            self.data["shots"][2]["face_reveal"][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 self.load()
 
 

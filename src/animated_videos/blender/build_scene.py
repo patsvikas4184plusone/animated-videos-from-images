@@ -370,7 +370,14 @@ def main():
         start, end = shot["start_frame"], shot["end_frame"]
         configure(bpy.context.scene, settings, start, end, run_dir / "frames")
         background_frames = None
-        if "environment" in plan:
+        if shot["mode"] == "layered_scene":
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from layered_scene import render_scene
+
+            environment = plan.get("environment") if shot.get("animate_environment") else None
+            paths = render_scene(shot, settings, run_dir, environment)
+            background_frames = paths
+        elif "environment" in plan:
             sys.path.insert(0, str(Path(__file__).resolve().parent))
             from forest_motion import render_backgrounds
 

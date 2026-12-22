@@ -131,6 +131,91 @@ def validate_environment(environment, total):
         number(leaf["phase"], "leaf phase", 0, math.tau)
 
 
+def validate_layered_scene(shot, root):
+    start, end = shot["start_frame"], shot["end_frame"]
+    if type(shot.get("animate_environment", False)) is not bool:
+        raise ValueError("animate_environment must be boolean.")
+    asset_path(root, shot.get("background"))
+    layers = shot.get("layers")
+    if not isinstance(layers, list) or not 1 <= len(layers) <= 12:
+        raise ValueError("layered_scene requires one to twelve layers.")
+    for layer in layers:
+        keys(layer, {"image", "center", "height", "pivot"}, {"reaction", "frame_images"}, "scene layer")
+        asset_path(root, layer["image"])
+        if "frame_images" in layer:
+            frames = layer["frame_images"]
+            if not isinstance(frames, list) or len(frames) != end - start + 1:
+                raise ValueError("Layer frame_images must contain exactly one PNG per shot frame.")
+            for name in frames:
+                if asset_path(root, name).suffix.lower() != ".png":
+                    raise ValueError("Layer frame_images requires transparent PNG images.")
+        number(layer["height"], "layer height", 0.01, 1)
+        for field in ("center", "pivot"):
+            point = layer[field]
+            if not isinstance(point, list) or len(point) != 2:
+                raise ValueError(f"layer {field} must be [x, y].")
+            for value in point:
+                number(value, f"layer {field}", 0, 1)
+        if "reaction" in layer:
+            reaction = layer["reaction"]
+            keys(reaction, {"start_frame", "end_frame", "angle_degrees", "scale_y"},
+                 {"lean_x"}, "layer reaction")
+            first = integer(reaction["start_frame"], "reaction start_frame")
+            last = integer(reaction["end_frame"], "reaction end_frame")
+            if not start <= first < last <= end:
+                raise ValueError("Reaction frames must increase within the shot.")
+            number(reaction["angle_degrees"], "reaction angle_degrees", -15, 15)
+            number(reaction["scale_y"], "reaction scale_y", 0.8, 1.2)
+            number(reaction.get("lean_x", 0), "reaction lean_x", -0.5, 0.5)
+    if start == end:
+        raise ValueError("layered_scene requires at least two frames.")
+    camera = shot.get("camera")
+    keys(camera, {"start", "end"}, set(), "scene camera")
+    for point in camera.values():
+        if not isinstance(point, list) or len(point) != 3:
+            raise ValueError("Camera position must be [center_x, center_y, zoom].")
+        cx, cy, zoom = point
+        number(zoom, "camera zoom", 1, 1.3)
+        for value in (cx, cy):
+            number(value, "camera center", 0.5 / zoom, 1 - 0.5 / zoom)
+    transition = integer(shot.get("transition_frames", 0), "transition_frames", 0)
+    if transition == 1 or transition > end - start + 1 or (transition and start == 1):
+        raise ValueError("Transition needs a preceding shot and at least two frames within this shot.")
+    if "face_reveal" in shot:
+        reveal = shot["face_reveal"]
+        keys(reveal, {"image", "region", "start_frame", "end_frame"}, set(), "face reveal")
+        asset_path(root, reveal["image"])
+        region = reveal["region"]
+        if not isinstance(region, list) or len(region) != 4:
+            raise ValueError("Face reveal region must be [center_x, center_y, radius_x, radius_y].")
+        cx, cy, rx, ry = region
+        number(rx, "face reveal radius_x", 0.005, 0.5)
+        number(ry, "face reveal radius_y", 0.005, 0.5)
+        number(cx, "face reveal center_x", rx, 1 - rx)
+        number(cy, "face reveal center_y", ry, 1 - ry)
+        first = integer(reveal["start_frame"], "face reveal start_frame")
+        last = integer(reveal["end_frame"], "face reveal end_frame")
+        if not start <= first < last <= end:
+            raise ValueError("Face reveal frames must increase within the shot.")
+    if "speech" in shot:
+        speech = shot["speech"]
+        keys(speech, {"file", "start_frame", "region", "strength_pixels"}, set(), "scene speech")
+        path = asset_path(root, speech["file"])
+        if path.suffix.lower() != ".wav":
+            raise ValueError("Scene speech requires a PCM WAV file.")
+        frame = integer(speech["start_frame"], "speech start_frame")
+        if not start <= frame <= end:
+            raise ValueError("Speech must start within the shot.")
+        region = speech["region"]
+        if not isinstance(region, list) or len(region) != 4:
+            raise ValueError("Speech region must be [center_x, center_y, radius_x, radius_y].")
+        for value in region[:2]:
+            number(value, "speech region center", 0, 1)
+        for value in region[2:]:
+            number(value, "speech region radius", 0.005, 0.1)
+        number(speech["strength_pixels"], "speech strength_pixels", 0, 8)
+
+
 def load_script(path):
     path = Path(path).resolve()
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -168,7 +253,8 @@ def load_script(path):
         keys(shot, {"id", "mode", "start_frame", "end_frame"},
              {"image", "poses", "hold_frames", "ping_pong", "zoom", "description",
               "blend_file", "source_start_frame", "background", "motion", "ground_feet",
-              "footstep_dust", "footstep_leaves"}, "shot")
+              "footstep_dust", "footstep_leaves", "layers", "camera", "speech",
+              "transition_frames", "face_reveal", "animate_environment"}, "shot")
         name = text(shot["id"], "shot.id")
         if name in ids:
             raise ValueError(f"Duplicate shot ID: {name}")
@@ -185,6 +271,8 @@ def load_script(path):
             "blender_scene": {"blend_file", "source_start_frame"},
             "layered_walk": {"background", "poses", "hold_frames", "motion", "ground_feet",
                              "footstep_dust", "footstep_leaves"},
+            "layered_scene": {"background", "layers", "camera", "speech", "transition_frames",
+                              "face_reveal", "animate_environment"},
         }
         if not isinstance(mode, str) or mode not in allowed:
             raise ValueError(f"{name}: unsupported animation mode {mode!r}.")
@@ -236,6 +324,8 @@ def load_script(path):
                     for coordinate in point[:2]:
                         number(coordinate, f"{name}.motion position", -2, 3)
                     number(point[2], f"{name}.motion height", 0.01, 1)
+        elif mode == "layered_scene":
+            validate_layered_scene(shot, root)
         else:
             asset_path(root, shot.get("blend_file"))
             integer(shot.get("source_start_frame", 1), f"{name}.source_start_frame")
@@ -247,10 +337,12 @@ def load_script(path):
                 number(value, f"{name}.zoom", 1, 2)
     if next_frame != total + 1:
         raise ValueError(f"Shots must end at frame {total}.")
+    if any(shot.get("animate_environment") for shot in shots) and "environment" not in data:
+        raise ValueError("animate_environment requires a script environment.")
     if "environment" in data:
         validate_environment(data["environment"], total)
-        if any(shot["mode"] not in {"still", "layered_walk"} for shot in shots):
-            raise ValueError("environment supports still and layered_walk shots only.")
+        if any(shot["mode"] not in {"still", "layered_walk", "layered_scene"} for shot in shots):
+            raise ValueError("environment supports still, layered_walk and layered_scene shots only.")
     tracks = data["audio_tracks"]
     if not isinstance(tracks, list) or not tracks:
         raise ValueError("audio_tracks must be a nonempty list; use --visual-only to preview without files.")
@@ -275,6 +367,16 @@ def load_script(path):
                 text(track[field], f"{name}.{field}")
         if "text" in track and track["loop"]:
             raise ValueError(f"{name}: dialogue cannot loop.")
+    for shot in shots:
+        if shot["mode"] == "layered_scene" and "speech" in shot:
+            speech = shot["speech"]
+            matching = [track for track in tracks if track["file"] == speech["file"]
+                        and math.isclose(track["start_seconds"] * fps + 1,
+                                         speech["start_frame"], abs_tol=1e-8)]
+            if len(matching) != 1 or matching[0]["loop"]:
+                raise ValueError("Scene speech must match one non-looped audio track and its start frame.")
+            if (matching[0]["start_seconds"] + matching[0]["duration_seconds"]) * fps > shot["end_frame"]:
+                raise ValueError("Scene speech audio slot must end within its shot.")
     if "preparation" in data:
         recipe = data["preparation"]
         keys(recipe, {"layers", "audio"}, set(), "preparation")

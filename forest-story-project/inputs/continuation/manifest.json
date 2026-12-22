@@ -1,0 +1,96 @@
+{
+  "fps": 24,
+  "frames": 1287,
+  "duration_seconds": 53.625,
+  "voice_notice": "Synthetic Piper preview voices, pitch shifted from one local model; not recorded performances.",
+  "character_names": {
+    "Viaan": "older brother, blue jacket and backpack",
+    "Yuvaan": "younger brother, orange jacket"
+  },
+  "dialogue": [
+    {
+      "speaker": "Viaan",
+      "text": "Yuvaan, is the tree talking?",
+      "file": "audio/01-viaan.wav",
+      "duration": 1.8464791666666667,
+      "start": 2.25
+    },
+    {
+      "speaker": "Yuvaan",
+      "text": "I think so, Anna! Hello, Tree! Can we offer you some snacks?",
+      "file": "audio/02-yuvaan.wav",
+      "duration": 4.3910625,
+      "start": 4.6464791666666665
+    },
+    {
+      "speaker": "Tree",
+      "text": "That is very kind of you. Thank you! But I make my own food.",
+      "file": "audio/03-tree.wav",
+      "duration": 3.8817916666666665,
+      "start": 9.587541666666667
+    },
+    {
+      "speaker": "Viaan",
+      "text": "You make your own food? How?",
+      "file": "audio/04-viaan.wav",
+      "duration": 1.92325,
+      "start": 14.019333333333332
+    },
+    {
+      "speaker": "Yuvaan",
+      "text": "How do you do that?",
+      "file": "audio/05-yuvaan.wav",
+      "duration": 1.0875208333333333,
+      "start": 16.492583333333332
+    },
+    {
+      "speaker": "Tree",
+      "text": "I will explain. First, let me introduce you to the different parts of my tree body.",
+      "file": "audio/06-tree.wav",
+      "duration": 5.219333333333333,
+      "start": 18.130104166666666
+    },
+    {
+      "speaker": "Tree",
+      "text": "These are my leaves. They catch sunlight, which helps me make my food.",
+      "file": "audio/07-tree.wav",
+      "duration": 4.4815,
+      "start": 25.375
+    },
+    {
+      "speaker": "Tree",
+      "text": "This is my trunk. It holds me up and carries water to my leaves.",
+      "file": "audio/08-tree.wav",
+      "duration": 3.8695833333333334,
+      "start": 31.875
+    },
+    {
+      "speaker": "Tree",
+      "text": "And these are my roots. They hold me in the ground and take in water from the soil.",
+      "file": "audio/09-tree.wav",
+      "duration": 4.204916666666667,
+      "start": 37.75
+    },
+    {
+      "speaker": "Yuvaan",
+      "text": "Leaves, trunk and roots! They all help you?",
+      "file": "audio/10-yuvaan.wav",
+      "duration": 2.6781875,
+      "start": 42.50491666666667
+    },
+    {
+      "speaker": "Tree",
+      "text": "They do! Shall I tell you how my leaves use sunlight and water to make food?",
+      "file": "audio/11-tree.wav",
+      "duration": 4.446104166666666,
+      "start": 45.733104166666664
+    },
+    {
+      "speaker": "Viaan",
+      "text": "Yes, please!",
+      "file": "audio/12-viaan.wav",
+      "duration": 1.1089791666666666,
+      "start": 50.72920833333333
+    }
+  ]
+}

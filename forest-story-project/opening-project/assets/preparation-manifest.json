@@ -1,0 +1,14 @@
+{
+  "source_preview": "/home/azureuser/code/poc/animated-videos-from-images/assets/poc-script-walking-brothers-forest-widescreen-preview-15",
+  "entrance_seconds": 4,
+  "previous_entrance_seconds": 2,
+  "walking_seconds": 9,
+  "pose_hold_frames": 6,
+  "last_walking_pose": "layers/walk-06.png",
+  "stop_start_frame": 265,
+  "speech_start_frame": 289,
+  "look_start_frame": 301,
+  "approved_pose_reached_frame": 367,
+  "character_warping": false,
+  "final_placement_changed": false
+}

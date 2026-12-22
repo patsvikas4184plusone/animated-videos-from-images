@@ -1,0 +1,4 @@
+/renders/
+/reference/
+__pycache__/
+*.py[cod]

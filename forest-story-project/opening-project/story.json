@@ -1,0 +1,1169 @@
+{
+  "schema_version": 1,
+  "title": "Widescreen forest - slower step-paced entrance and continuous stop",
+  "asset_root": "assets",
+  "notes": "Preview 15 artwork, proportions and final placement retained. The walking shot is extended from six to nine seconds, keeping six-frame pose holds. Foreground entry takes four seconds instead of two, with eased endpoints and small stride-linked speed changes. The stop blends legs first, torso second and heads only after the greeting; no whole-character dissolve or cut at the stop. Exact final walking pose and placement begin the response. The final listening pose matches preview 15. This remains limited 2D cutout animation, not an anatomically rigged walk.",
+  "output": {
+    "duration_seconds": 19,
+    "fps": 24,
+    "width": 1920,
+    "height": 1080
+  },
+  "environment": {
+    "wind": {
+      "mode": "leaf_flutter",
+      "all_leaves": false,
+      "amplitude_pixels": 2.2,
+      "period_seconds": 4.8,
+      "regions": [
+        [
+          0.12,
+          0.06,
+          0.04,
+          0.035
+        ],
+        [
+          0.23,
+          0.09,
+          0.045,
+          0.035
+        ],
+        [
+          0.35,
+          0.06,
+          0.045,
+          0.035
+        ],
+        [
+          0.46,
+          0.08,
+          0.035,
+          0.025
+        ],
+        [
+          0.16,
+          0.22,
+          0.04,
+          0.035
+        ],
+        [
+          0.25,
+          0.26,
+          0.035,
+          0.03
+        ],
+        [
+          0.39,
+          0.2,
+          0.035,
+          0.03
+        ],
+        [
+          0.48,
+          0.29,
+          0.03,
+          0.03
+        ],
+        [
+          0.12,
+          0.37,
+          0.025,
+          0.03
+        ],
+        [
+          0.41,
+          0.39,
+          0.025,
+          0.025
+        ],
+        [
+          0.82,
+          0.04,
+          0.035,
+          0.025
+        ],
+        [
+          0.94,
+          0.12,
+          0.035,
+          0.035
+        ],
+        [
+          0.88,
+          0.3,
+          0.025,
+          0.03
+        ]
+      ],
+      "edge_regions": [
+        [
+          0.05,
+          0.56,
+          0.03,
+          0.025
+        ],
+        [
+          0.09,
+          0.77,
+          0.035,
+          0.03
+        ],
+        [
+          0.04,
+          0.91,
+          0.035,
+          0.035
+        ],
+        [
+          0.93,
+          0.64,
+          0.025,
+          0.035
+        ],
+        [
+          0.95,
+          0.84,
+          0.03,
+          0.025
+        ],
+        [
+          0.89,
+          0.95,
+          0.025,
+          0.025
+        ]
+      ]
+    },
+    "birds": [
+      {
+        "start_frame": 31,
+        "end_frame": 193,
+        "start": [
+          0.56,
+          0.08
+        ],
+        "end": [
+          0.76,
+          0.095
+        ],
+        "width": 0.012,
+        "flap_hz": 1.8,
+        "phase": 0
+      },
+      {
+        "start_frame": 45,
+        "end_frame": 210,
+        "start": [
+          0.55,
+          0.105
+        ],
+        "end": [
+          0.75,
+          0.12
+        ],
+        "width": 0.01,
+        "flap_hz": 2.1,
+        "phase": 1.4
+      },
+      {
+        "start_frame": 282,
+        "end_frame": 442,
+        "start": [
+          0.75,
+          0.09
+        ],
+        "end": [
+          0.58,
+          0.07
+        ],
+        "width": 0.009,
+        "flap_hz": 1.7,
+        "phase": 2.6
+      }
+    ],
+    "breeze_leaves": [
+      {
+        "start_frame": 1,
+        "end_frame": 174,
+        "start": [
+          0.23,
+          0.23
+        ],
+        "end": [
+          0.18,
+          0.72
+        ],
+        "width": 0.009,
+        "phase": 0.4
+      },
+      {
+        "start_frame": 33,
+        "end_frame": 229,
+        "start": [
+          0.43,
+          0.26
+        ],
+        "end": [
+          0.48,
+          0.81
+        ],
+        "width": 0.007,
+        "phase": 1.6
+      },
+      {
+        "start_frame": 121,
+        "end_frame": 311,
+        "start": [
+          0.88,
+          0.24
+        ],
+        "end": [
+          0.8,
+          0.79
+        ],
+        "width": 0.008,
+        "phase": 3.2
+      },
+      {
+        "start_frame": 209,
+        "end_frame": 395,
+        "start": [
+          0.16,
+          0.28
+        ],
+        "end": [
+          0.22,
+          0.85
+        ],
+        "width": 0.009,
+        "phase": 4.7
+      },
+      {
+        "start_frame": 285,
+        "end_frame": 456,
+        "start": [
+          0.42,
+          0.22
+        ],
+        "end": [
+          0.45,
+          0.76
+        ],
+        "width": 0.007,
+        "phase": 2.3
+      },
+      {
+        "start_frame": 318,
+        "end_frame": 456,
+        "start": [
+          0.92,
+          0.34
+        ],
+        "end": [
+          0.86,
+          0.83
+        ],
+        "width": 0.008,
+        "phase": 5.4
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "trees-only-opening",
+      "mode": "still",
+      "start_frame": 1,
+      "end_frame": 48,
+      "image": "images/forest-background.png",
+      "zoom": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "original-boys-enter-foreground",
+      "mode": "layered_walk",
+      "start_frame": 49,
+      "end_frame": 264,
+      "background": "images/forest-background.png",
+      "poses": [
+        "layers/walk-01.png",
+        "layers/walk-02.png",
+        "layers/walk-03.png",
+        "layers/walk-04.png",
+        "layers/walk-05.png",
+        "layers/walk-06.png"
+      ],
+      "hold_frames": 6,
+      "ground_feet": true,
+      "footstep_dust": true,
+      "footstep_leaves": true,
+      "motion": {
+        "start": [
+          0.55,
+          1.56,
+          0.54
+        ],
+        "keyframes": [
+          {
+            "frame": 55,
+            "position": [
+              0.54983154296875,
+              1.554384765625,
+              0.5394384765625
+            ]
+          },
+          {
+            "frame": 58,
+            "position": [
+              0.5496338662105054,
+              1.5477955403501755,
+              0.5387795540350175
+            ]
+          },
+          {
+            "frame": 61,
+            "position": [
+              0.5493554687500001,
+              1.538515625,
+              0.5378515625
+            ]
+          },
+          {
+            "frame": 64,
+            "position": [
+              0.5490035277815583,
+              1.526784259385272,
+              0.5366784259385272
+            ]
+          },
+          {
+            "frame": 67,
+            "position": [
+              0.54861572265625,
+              1.513857421875,
+              0.5353857421875
+            ]
+          },
+          {
+            "frame": 70,
+            "position": [
+              0.5481832513992576,
+              1.499441713308587,
+              0.5339441713308587
+            ]
+          },
+          {
+            "frame": 73,
+            "position": [
+              0.5476562500000001,
+              1.481875,
+              0.5321875
+            ]
+          },
+          {
+            "frame": 76,
+            "position": [
+              0.5470736873472893,
+              1.4624562449096445,
+              0.5302456244909645
+            ]
+          },
+          {
+            "frame": 79,
+            "position": [
+              0.54652099609375,
+              1.444033203125,
+              0.5284033203125
+            ]
+          },
+          {
+            "frame": 82,
+            "position": [
+              0.5459465940613277,
+              1.4248864687109217,
+              0.5264886468710922
+            ]
+          },
+          {
+            "frame": 85,
+            "position": [
+              0.54525390625,
+              1.401796875,
+              0.5241796875
+            ]
+          },
+          {
+            "frame": 88,
+            "position": [
+              0.5445302843197054,
+              1.3776761439901795,
+              0.521767614399018
+            ]
+          },
+          {
+            "frame": 91,
+            "position": [
+              0.54389892578125,
+              1.356630859375,
+              0.5196630859375
+            ]
+          },
+          {
+            "frame": 94,
+            "position": [
+              0.5432615617502761,
+              1.3353853916758673,
+              0.5175385391675867
+            ]
+          },
+          {
+            "frame": 97,
+            "position": [
+              0.5425,
+              1.31,
+              0.515
+            ]
+          },
+          {
+            "frame": 100,
+            "position": [
+              0.541738438249724,
+              1.2846146083241328,
+              0.5124614608324133
+            ]
+          },
+          {
+            "frame": 103,
+            "position": [
+              0.5411010742187501,
+              1.263369140625,
+              0.5103369140625
+            ]
+          },
+          {
+            "frame": 106,
+            "position": [
+              0.5404697156802947,
+              1.2423238560098206,
+              0.508232385600982
+            ]
+          },
+          {
+            "frame": 109,
+            "position": [
+              0.53974609375,
+              1.218203125,
+              0.5058203125
+            ]
+          },
+          {
+            "frame": 112,
+            "position": [
+              0.5390534059386723,
+              1.1951135312890786,
+              0.5035113531289078
+            ]
+          },
+          {
+            "frame": 115,
+            "position": [
+              0.53847900390625,
+              1.175966796875,
+              0.5015966796875
+            ]
+          },
+          {
+            "frame": 118,
+            "position": [
+              0.5379263126527107,
+              1.1575437550903556,
+              0.49975437550903556
+            ]
+          },
+          {
+            "frame": 121,
+            "position": [
+              0.53734375,
+              1.138125,
+              0.4978125
+            ]
+          },
+          {
+            "frame": 124,
+            "position": [
+              0.5368167486007425,
+              1.120558286691413,
+              0.4960558286691413
+            ]
+          },
+          {
+            "frame": 127,
+            "position": [
+              0.53638427734375,
+              1.106142578125,
+              0.4946142578125
+            ]
+          },
+          {
+            "frame": 130,
+            "position": [
+              0.5359964722184418,
+              1.093215740614728,
+              0.4933215740614728
+            ]
+          },
+          {
+            "frame": 133,
+            "position": [
+              0.53564453125,
+              1.081484375,
+              0.4921484375
+            ]
+          },
+          {
+            "frame": 136,
+            "position": [
+              0.5353661337894947,
+              1.0722044596498246,
+              0.49122044596498243
+            ]
+          },
+          {
+            "frame": 139,
+            "position": [
+              0.53516845703125,
+              1.065615234375,
+              0.4905615234375
+            ]
+          },
+          {
+            "frame": 142,
+            "position": [
+              0.5350435705060645,
+              1.0614523502021493,
+              0.4901452350202149
+            ]
+          },
+          {
+            "frame": 145,
+            "position": [
+              0.535,
+              1.06,
+              0.49
+            ]
+          },
+          {
+            "frame": 148,
+            "position": [
+              0.5349715276398076,
+              1.0598196750521147,
+              0.48988611055923026
+            ]
+          },
+          {
+            "frame": 151,
+            "position": [
+              0.5348894466338191,
+              1.0592998286808546,
+              0.4895577865352765
+            ]
+          },
+          {
+            "frame": 154,
+            "position": [
+              0.5347586510467355,
+              1.0584714566293245,
+              0.4890346041869417
+            ]
+          },
+          {
+            "frame": 157,
+            "position": [
+              0.53457316787318,
+              1.0572967298634728,
+              0.48829267149271965
+            ]
+          },
+          {
+            "frame": 160,
+            "position": [
+              0.5343368874303627,
+              1.0558002870589631,
+              0.4873475497214504
+            ]
+          },
+          {
+            "frame": 163,
+            "position": [
+              0.5340742357249375,
+              1.0541368262579378,
+              0.4862969428997501
+            ]
+          },
+          {
+            "frame": 166,
+            "position": [
+              0.5337788500346757,
+              1.052266050219613,
+              0.485115400138703
+            ]
+          },
+          {
+            "frame": 169,
+            "position": [
+              0.5334157221959471,
+              1.0499662405743315,
+              0.4836628887837883
+            ]
+          },
+          {
+            "frame": 172,
+            "position": [
+              0.5330098172211026,
+              1.0473955090669835,
+              0.4820392688844106
+            ]
+          },
+          {
+            "frame": 175,
+            "position": [
+              0.5326206992930638,
+              1.044931095522737,
+              0.48048279717225495
+            ]
+          },
+          {
+            "frame": 178,
+            "position": [
+              0.5322126276438699,
+              1.042346641744509,
+              0.47885051057547934
+            ]
+          },
+          {
+            "frame": 181,
+            "position": [
+              0.5317122390231427,
+              1.0391775138132366,
+              0.4768489560925705
+            ]
+          },
+          {
+            "frame": 184,
+            "position": [
+              0.5311800114064525,
+              1.0358067389075327,
+              0.47472004562581005
+            ]
+          },
+          {
+            "frame": 187,
+            "position": [
+              0.5307134133930389,
+              1.0328516181559129,
+              0.4728536535721555
+            ]
+          },
+          {
+            "frame": 190,
+            "position": [
+              0.5302380684223966,
+              1.0298411000085115,
+              0.4709522736895862
+            ]
+          },
+          {
+            "frame": 193,
+            "position": [
+              0.5296472944096077,
+              1.0260995312608483,
+              0.46858917763843055
+            ]
+          },
+          {
+            "frame": 196,
+            "position": [
+              0.5290395316850321,
+              1.022250367338537,
+              0.46615812674012863
+            ]
+          },
+          {
+            "frame": 199,
+            "position": [
+              0.528536954079704,
+              1.0190673758381257,
+              0.4641478163188162
+            ]
+          },
+          {
+            "frame": 202,
+            "position": [
+              0.528032117468799,
+              1.0158700773023932,
+              0.46212846987519574
+            ]
+          },
+          {
+            "frame": 205,
+            "position": [
+              0.5274054644101833,
+              1.0119012745978273,
+              0.459621857640733
+            ]
+          },
+          {
+            "frame": 208,
+            "position": [
+              0.5267795726249649,
+              1.007937293291444,
+              0.4571182904998594
+            ]
+          },
+          {
+            "frame": 211,
+            "position": [
+              0.5262758974079004,
+              1.0047473502500357,
+              0.4551035896316015
+            ]
+          },
+          {
+            "frame": 214,
+            "position": [
+              0.5257749191557992,
+              1.0015744879867279,
+              0.4530996766231966
+            ]
+          },
+          {
+            "frame": 217,
+            "position": [
+              0.5251713250797106,
+              0.9977517255048337,
+              0.4506853003188423
+            ]
+          },
+          {
+            "frame": 220,
+            "position": [
+              0.524586098868315,
+              0.9940452928326613,
+              0.4483443954732597
+            ]
+          },
+          {
+            "frame": 223,
+            "position": [
+              0.524114819432469,
+              0.9910605230723035,
+              0.4464592777298759
+            ]
+          },
+          {
+            "frame": 226,
+            "position": [
+              0.5236529824257139,
+              0.9881355553628544,
+              0.4446119297028554
+            ]
+          },
+          {
+            "frame": 229,
+            "position": [
+              0.5231294524730308,
+              0.984819865662528,
+              0.4425178098921229
+            ]
+          },
+          {
+            "frame": 232,
+            "position": [
+              0.5226388183447199,
+              0.9817125161832261,
+              0.4405552733788796
+            ]
+          },
+          {
+            "frame": 235,
+            "position": [
+              0.522238296208251,
+              0.9791758759855895,
+              0.4389531848330039
+            ]
+          },
+          {
+            "frame": 238,
+            "position": [
+              0.521857755896598,
+              0.9767657873451203,
+              0.4374310235863918
+            ]
+          },
+          {
+            "frame": 241,
+            "position": [
+              0.5214644226449848,
+              0.9742746767515706,
+              0.43585769057993934
+            ]
+          },
+          {
+            "frame": 244,
+            "position": [
+              0.5211146252325175,
+              0.9720592931392776,
+              0.4344585009300701
+            ]
+          },
+          {
+            "frame": 247,
+            "position": [
+              0.5208309037900875,
+              0.9702623906705539,
+              0.43332361516034984
+            ]
+          },
+          {
+            "frame": 250,
+            "position": [
+              0.5205811829577969,
+              0.9686808253993804,
+              0.4323247318311876
+            ]
+          },
+          {
+            "frame": 253,
+            "position": [
+              0.520360811650414,
+              0.9672851404526219,
+              0.431443246601656
+            ]
+          },
+          {
+            "frame": 256,
+            "position": [
+              0.520191820123654,
+              0.9662148607831416,
+              0.4307672804946157
+            ]
+          },
+          {
+            "frame": 259,
+            "position": [
+              0.5200772182328196,
+              0.9654890488078572,
+              0.4303088729312783
+            ]
+          },
+          {
+            "frame": 262,
+            "position": [
+              0.5200127264877809,
+              0.9650806010892785,
+              0.4300509059511233
+            ]
+          }
+        ],
+        "end": [
+          0.52,
+          0.965,
+          0.43
+        ]
+      }
+    },
+    {
+      "id": "rear-facing-until-greeting",
+      "mode": "layered_scene",
+      "start_frame": 265,
+      "end_frame": 456,
+      "animate_environment": true,
+      "background": "images/forest-background.png",
+      "camera": {
+        "start": [
+          0.5,
+          0.5,
+          1
+        ],
+        "end": [
+          0.5,
+          0.5,
+          1
+        ]
+      },
+      "layers": [
+        {
+          "image": "layers/contact-shadows.png",
+          "center": [
+            0.52,
+            0.7636341463414634
+          ],
+          "height": 0.43,
+          "pivot": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "image": "layers/walk-06.png",
+          "center": [
+            0.52,
+            0.7636341463414634
+          ],
+          "height": 0.43,
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "frame_images": [
+            "layers/response/000265.png",
+            "layers/response/000266.png",
+            "layers/response/000267.png",
+            "layers/response/000268.png",
+            "layers/response/000269.png",
+            "layers/response/000270.png",
+            "layers/response/000271.png",
+            "layers/response/000272.png",
+            "layers/response/000273.png",
+            "layers/response/000274.png",
+            "layers/response/000275.png",
+            "layers/response/000276.png",
+            "layers/response/000277.png",
+            "layers/response/000278.png",
+            "layers/response/000279.png",
+            "layers/response/000280.png",
+            "layers/response/000281.png",
+            "layers/response/000282.png",
+            "layers/response/000283.png",
+            "layers/response/000284.png",
+            "layers/response/000285.png",
+            "layers/response/000286.png",
+            "layers/response/000287.png",
+            "layers/response/000288.png",
+            "layers/response/000289.png",
+            "layers/response/000290.png",
+            "layers/response/000291.png",
+            "layers/response/000292.png",
+            "layers/response/000293.png",
+            "layers/response/000294.png",
+            "layers/response/000295.png",
+            "layers/response/000296.png",
+            "layers/response/000297.png",
+            "layers/response/000298.png",
+            "layers/response/000299.png",
+            "layers/response/000300.png",
+            "layers/response/000301.png",
+            "layers/response/000302.png",
+            "layers/response/000303.png",
+            "layers/response/000304.png",
+            "layers/response/000305.png",
+            "layers/response/000306.png",
+            "layers/response/000307.png",
+            "layers/response/000308.png",
+            "layers/response/000309.png",
+            "layers/response/000310.png",
+            "layers/response/000311.png",
+            "layers/response/000312.png",
+            "layers/response/000313.png",
+            "layers/response/000314.png",
+            "layers/response/000315.png",
+            "layers/response/000316.png",
+            "layers/response/000317.png",
+            "layers/response/000318.png",
+            "layers/response/000319.png",
+            "layers/response/000320.png",
+            "layers/response/000321.png",
+            "layers/response/000322.png",
+            "layers/response/000323.png",
+            "layers/response/000324.png",
+            "layers/response/000325.png",
+            "layers/response/000326.png",
+            "layers/response/000327.png",
+            "layers/response/000328.png",
+            "layers/response/000329.png",
+            "layers/response/000330.png",
+            "layers/response/000331.png",
+            "layers/response/000332.png",
+            "layers/response/000333.png",
+            "layers/response/000334.png",
+            "layers/response/000335.png",
+            "layers/response/000336.png",
+            "layers/response/000337.png",
+            "layers/response/000338.png",
+            "layers/response/000339.png",
+            "layers/response/000340.png",
+            "layers/response/000341.png",
+            "layers/response/000342.png",
+            "layers/response/000343.png",
+            "layers/response/000344.png",
+            "layers/response/000345.png",
+            "layers/response/000346.png",
+            "layers/response/000347.png",
+            "layers/response/000348.png",
+            "layers/response/000349.png",
+            "layers/response/000350.png",
+            "layers/response/000351.png",
+            "layers/response/000352.png",
+            "layers/response/000353.png",
+            "layers/response/000354.png",
+            "layers/response/000355.png",
+            "layers/response/000356.png",
+            "layers/response/000357.png",
+            "layers/response/000358.png",
+            "layers/response/000359.png",
+            "layers/response/000360.png",
+            "layers/response/000361.png",
+            "layers/response/000362.png",
+            "layers/response/000363.png",
+            "layers/response/000364.png",
+            "layers/response/000365.png",
+            "layers/response/000366.png",
+            "layers/response/000367.png",
+            "layers/response/000368.png",
+            "layers/response/000369.png",
+            "layers/response/000370.png",
+            "layers/response/000371.png",
+            "layers/response/000372.png",
+            "layers/response/000373.png",
+            "layers/response/000374.png",
+            "layers/response/000375.png",
+            "layers/response/000376.png",
+            "layers/response/000377.png",
+            "layers/response/000378.png",
+            "layers/response/000379.png",
+            "layers/response/000380.png",
+            "layers/response/000381.png",
+            "layers/response/000382.png",
+            "layers/response/000383.png",
+            "layers/response/000384.png",
+            "layers/response/000385.png",
+            "layers/response/000386.png",
+            "layers/response/000387.png",
+            "layers/response/000388.png",
+            "layers/response/000389.png",
+            "layers/response/000390.png",
+            "layers/response/000391.png",
+            "layers/response/000392.png",
+            "layers/response/000393.png",
+            "layers/response/000394.png",
+            "layers/response/000395.png",
+            "layers/response/000396.png",
+            "layers/response/000397.png",
+            "layers/response/000398.png",
+            "layers/response/000399.png",
+            "layers/response/000400.png",
+            "layers/response/000401.png",
+            "layers/response/000402.png",
+            "layers/response/000403.png",
+            "layers/response/000404.png",
+            "layers/response/000405.png",
+            "layers/response/000406.png",
+            "layers/response/000407.png",
+            "layers/response/000408.png",
+            "layers/response/000409.png",
+            "layers/response/000410.png",
+            "layers/response/000411.png",
+            "layers/response/000412.png",
+            "layers/response/000413.png",
+            "layers/response/000414.png",
+            "layers/response/000415.png",
+            "layers/response/000416.png",
+            "layers/response/000417.png",
+            "layers/response/000418.png",
+            "layers/response/000419.png",
+            "layers/response/000420.png",
+            "layers/response/000421.png",
+            "layers/response/000422.png",
+            "layers/response/000423.png",
+            "layers/response/000424.png",
+            "layers/response/000425.png",
+            "layers/response/000426.png",
+            "layers/response/000427.png",
+            "layers/response/000428.png",
+            "layers/response/000429.png",
+            "layers/response/000430.png",
+            "layers/response/000431.png",
+            "layers/response/000432.png",
+            "layers/response/000433.png",
+            "layers/response/000434.png",
+            "layers/response/000435.png",
+            "layers/response/000436.png",
+            "layers/response/000437.png",
+            "layers/response/000438.png",
+            "layers/response/000439.png",
+            "layers/response/000440.png",
+            "layers/response/000441.png",
+            "layers/response/000442.png",
+            "layers/response/000443.png",
+            "layers/response/000444.png",
+            "layers/response/000445.png",
+            "layers/response/000446.png",
+            "layers/response/000447.png",
+            "layers/response/000448.png",
+            "layers/response/000449.png",
+            "layers/response/000450.png",
+            "layers/response/000451.png",
+            "layers/response/000452.png",
+            "layers/response/000453.png",
+            "layers/response/000454.png",
+            "layers/response/000455.png",
+            "layers/response/000456.png"
+          ]
+        }
+      ],
+      "face_reveal": {
+        "image": "images/forest-visible-smiling-face.png",
+        "region": [
+          0.30572916666666666,
+          0.48518518518518516,
+          0.048,
+          0.11
+        ],
+        "start_frame": 279,
+        "end_frame": 288
+      },
+      "speech": {
+        "file": "audio/tree-introduction-slow90.wav",
+        "start_frame": 289,
+        "region": [
+          0.30572916666666666,
+          0.512962962962963,
+          0.027,
+          0.029
+        ],
+        "strength_pixels": 4
+      }
+    }
+  ],
+  "audio_tracks": [
+    {
+      "id": "forest-ambience",
+      "file": "audio/forest-ambience.wav",
+      "start_seconds": 0,
+      "duration_seconds": 19,
+      "gain_db": -8,
+      "loop": true
+    },
+    {
+      "id": "younger-brother-question",
+      "file": "audio/younger-brother-question-slow90.wav",
+      "start_seconds": 6,
+      "duration_seconds": 3.2175833333333332,
+      "gain_db": -2,
+      "loop": false,
+      "text": "Annnaa, who gives food to the trees in the forest?",
+      "delivery": "Reused local synthetic preview voice; not a production-approved child performance. Pitch-preserving playback at 90% speed."
+    },
+    {
+      "id": "tree-introduction",
+      "file": "audio/tree-introduction-slow90.wav",
+      "start_seconds": 12,
+      "duration_seconds": 3.7473333333333336,
+      "gain_db": -2,
+      "loop": false,
+      "text": "Hello, little friends! I'm your forest friend, the tree.",
+      "delivery": "Reused warm synthetic preview voice from preview 11; not a production-approved performance. Pitch-preserving playback at 90% speed."
+    }
+  ]
+}
