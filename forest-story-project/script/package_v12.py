@@ -43,7 +43,8 @@ def main():
     copy_tree(PROJECT / "opening-project", output / "opening-project")
     (output / "script").mkdir()
     for name in ("create_complete_forest_story.py", "append_two_forest_scenes.py",
-                 "correct_face_side.py", "package_v12.py", "rebuild_v12.py"):
+                 "correct_face_side.py", "package_v12.py", "rebuild_v12.py",
+                 "export_compatible_video.py"):
         shutil.copy2(PROJECT / "script" / name, output / "script" / name)
     shutil.copy2(PROJECT / "requirements.txt", output / "requirements.txt")
     shutil.copy2(PROJECT / "V12-README.txt", output / "README.txt")
@@ -58,6 +59,8 @@ def main():
             shutil.copy2(source / relative, target)
     # Render using only the copied scripts and package-relative inputs.
     subprocess.run([sys.executable, "-B", str(output / "script/rebuild_v12.py")],
+                   cwd=output, check=True)
+    subprocess.run([sys.executable, "-B", str(output / "script/export_compatible_video.py")],
                    cwd=output, check=True)
     entries = []
     for path in sorted(output.rglob("*")):

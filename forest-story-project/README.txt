@@ -5,7 +5,13 @@ The voices are synthetic preview performances.
 
 LATEST SELF-CONTAINED PACKAGE: V12
 
-  renders/forest-brothers-self-contained-v12/delivery/video.mp4
+  renders/forest-brothers-self-contained-v12/delivery/video-compatible.mp4
+
+For downloaded playback, use videos/video-compatible.mp4. It retains the face
+correction with standard H.264 High video and copied AAC audio. The lossless
+video.mp4 master uses High 4:4:4 Predictive, unsupported by some players.
+Re-export without replacing the master:
+  python3 script/export_compatible_video.py --source videos/video.mp4 --output videos/another-compatible.mp4
 
 Keep the entire forest-brothers-self-contained-v12 folder. It includes all
 editable retained inputs, minimal source media, scripts and its own README.

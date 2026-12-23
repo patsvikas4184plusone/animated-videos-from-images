@@ -1,7 +1,14 @@
 V12 - SELF-CONTAINED FOREST VIDEO PROJECT
 
 WATCH
-  delivery/video.mp4
+  delivery/video-compatible.mp4
+
+The compatible copy uses standard H.264 High, yuv420p and AAC for downloaded
+playback. Face correction, timing and animation are retained; video is encoded
+at CRF 18, with a small quality tradeoff. Audio is copied without re-encoding.
+delivery/video.mp4 is the lossless master and may require VLC for playback.
+After rebuilding the master, export a compatible copy with:
+  python3 script/export_compatible_video.py --source rebuilt-delivery/video.mp4 --output rebuilt-delivery/video-compatible.mp4
 
 This is the same 97.041667-second, 1920x1080, 24-fps story as V11, rebuilt
 from inputs inside this folder. Only the prior screen-left cheek correction
