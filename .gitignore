@@ -1,9 +1,11 @@
 .idea/
 .venv/
+/renders/
 __pycache__/
 *.py[cod]
 *.egg-info/
 build/
 dist/
 outputs/
+renders/
 *.blend1
