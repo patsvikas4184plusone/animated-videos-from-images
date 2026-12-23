@@ -1,0 +1,379 @@
+{
+  "metadata": {
+    "soundFile": "/home/azureuser/code/poc/animated-videos-from-images/forest-story-project/inputs/part2/audio/00-tree.wav",
+    "duration": 10.77
+  },
+  "mouthCues": [
+    {
+      "start": 0.0,
+      "end": 0.06,
+      "value": "X"
+    },
+    {
+      "start": 0.06,
+      "end": 0.12,
+      "value": "H"
+    },
+    {
+      "start": 0.12,
+      "end": 0.39,
+      "value": "B"
+    },
+    {
+      "start": 0.39,
+      "end": 0.58,
+      "value": "D"
+    },
+    {
+      "start": 0.58,
+      "end": 0.63,
+      "value": "C"
+    },
+    {
+      "start": 0.63,
+      "end": 1.09,
+      "value": "B"
+    },
+    {
+      "start": 1.09,
+      "end": 1.16,
+      "value": "C"
+    },
+    {
+      "start": 1.16,
+      "end": 1.3,
+      "value": "H"
+    },
+    {
+      "start": 1.3,
+      "end": 1.37,
+      "value": "C"
+    },
+    {
+      "start": 1.37,
+      "end": 1.85,
+      "value": "B"
+    },
+    {
+      "start": 1.85,
+      "end": 1.93,
+      "value": "A"
+    },
+    {
+      "start": 1.93,
+      "end": 1.97,
+      "value": "C"
+    },
+    {
+      "start": 1.97,
+      "end": 2.15,
+      "value": "B"
+    },
+    {
+      "start": 2.15,
+      "end": 2.22,
+      "value": "G"
+    },
+    {
+      "start": 2.22,
+      "end": 2.43,
+      "value": "C"
+    },
+    {
+      "start": 2.43,
+      "end": 2.61,
+      "value": "A"
+    },
+    {
+      "start": 2.61,
+      "end": 2.68,
+      "value": "B"
+    },
+    {
+      "start": 2.68,
+      "end": 2.81,
+      "value": "E"
+    },
+    {
+      "start": 2.81,
+      "end": 2.88,
+      "value": "H"
+    },
+    {
+      "start": 2.88,
+      "end": 2.95,
+      "value": "C"
+    },
+    {
+      "start": 2.95,
+      "end": 3.02,
+      "value": "B"
+    },
+    {
+      "start": 3.02,
+      "end": 3.3,
+      "value": "C"
+    },
+    {
+      "start": 3.3,
+      "end": 3.37,
+      "value": "E"
+    },
+    {
+      "start": 3.37,
+      "end": 3.65,
+      "value": "B"
+    },
+    {
+      "start": 3.65,
+      "end": 3.92,
+      "value": "X"
+    },
+    {
+      "start": 3.92,
+      "end": 4.05,
+      "value": "B"
+    },
+    {
+      "start": 4.05,
+      "end": 4.19,
+      "value": "C"
+    },
+    {
+      "start": 4.19,
+      "end": 4.33,
+      "value": "G"
+    },
+    {
+      "start": 4.33,
+      "end": 4.4,
+      "value": "C"
+    },
+    {
+      "start": 4.4,
+      "end": 4.48,
+      "value": "A"
+    },
+    {
+      "start": 4.48,
+      "end": 4.55,
+      "value": "C"
+    },
+    {
+      "start": 4.55,
+      "end": 4.62,
+      "value": "B"
+    },
+    {
+      "start": 4.62,
+      "end": 4.76,
+      "value": "C"
+    },
+    {
+      "start": 4.76,
+      "end": 5.39,
+      "value": "B"
+    },
+    {
+      "start": 5.39,
+      "end": 5.47,
+      "value": "A"
+    },
+    {
+      "start": 5.47,
+      "end": 5.7,
+      "value": "C"
+    },
+    {
+      "start": 5.7,
+      "end": 5.77,
+      "value": "E"
+    },
+    {
+      "start": 5.77,
+      "end": 5.84,
+      "value": "B"
+    },
+    {
+      "start": 5.84,
+      "end": 5.92,
+      "value": "A"
+    },
+    {
+      "start": 5.92,
+      "end": 6.02,
+      "value": "C"
+    },
+    {
+      "start": 6.02,
+      "end": 6.23,
+      "value": "B"
+    },
+    {
+      "start": 6.23,
+      "end": 6.58,
+      "value": "C"
+    },
+    {
+      "start": 6.58,
+      "end": 6.78,
+      "value": "X"
+    },
+    {
+      "start": 6.78,
+      "end": 6.85,
+      "value": "B"
+    },
+    {
+      "start": 6.85,
+      "end": 6.91,
+      "value": "C"
+    },
+    {
+      "start": 6.91,
+      "end": 7.05,
+      "value": "H"
+    },
+    {
+      "start": 7.05,
+      "end": 7.12,
+      "value": "C"
+    },
+    {
+      "start": 7.12,
+      "end": 7.4,
+      "value": "B"
+    },
+    {
+      "start": 7.4,
+      "end": 7.47,
+      "value": "C"
+    },
+    {
+      "start": 7.47,
+      "end": 7.54,
+      "value": "D"
+    },
+    {
+      "start": 7.54,
+      "end": 7.68,
+      "value": "B"
+    },
+    {
+      "start": 7.68,
+      "end": 7.76,
+      "value": "A"
+    },
+    {
+      "start": 7.76,
+      "end": 7.82,
+      "value": "C"
+    },
+    {
+      "start": 7.82,
+      "end": 7.88,
+      "value": "B"
+    },
+    {
+      "start": 7.88,
+      "end": 8.02,
+      "value": "G"
+    },
+    {
+      "start": 8.02,
+      "end": 8.23,
+      "value": "F"
+    },
+    {
+      "start": 8.23,
+      "end": 8.3,
+      "value": "B"
+    },
+    {
+      "start": 8.3,
+      "end": 8.42,
+      "value": "X"
+    },
+    {
+      "start": 8.42,
+      "end": 8.55,
+      "value": "B"
+    },
+    {
+      "start": 8.55,
+      "end": 8.69,
+      "value": "C"
+    },
+    {
+      "start": 8.69,
+      "end": 8.76,
+      "value": "E"
+    },
+    {
+      "start": 8.76,
+      "end": 8.97,
+      "value": "B"
+    },
+    {
+      "start": 8.97,
+      "end": 9.11,
+      "value": "C"
+    },
+    {
+      "start": 9.11,
+      "end": 9.19,
+      "value": "A"
+    },
+    {
+      "start": 9.19,
+      "end": 9.27,
+      "value": "B"
+    },
+    {
+      "start": 9.27,
+      "end": 9.35,
+      "value": "A"
+    },
+    {
+      "start": 9.35,
+      "end": 9.4,
+      "value": "C"
+    },
+    {
+      "start": 9.4,
+      "end": 9.86,
+      "value": "B"
+    },
+    {
+      "start": 9.86,
+      "end": 9.94,
+      "value": "A"
+    },
+    {
+      "start": 9.94,
+      "end": 10.02,
+      "value": "C"
+    },
+    {
+      "start": 10.02,
+      "end": 10.09,
+      "value": "B"
+    },
+    {
+      "start": 10.09,
+      "end": 10.3,
+      "value": "F"
+    },
+    {
+      "start": 10.3,
+      "end": 10.58,
+      "value": "E"
+    },
+    {
+      "start": 10.58,
+      "end": 10.77,
+      "value": "X"
+    }
+  ],
+  "source_audio_sha256": "2faed10c47c9703132c0b3c01d6794249c914cf42ef443cc6e5455732cbee7ff"
+}

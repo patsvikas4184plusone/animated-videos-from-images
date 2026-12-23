@@ -1,0 +1,39 @@
+{
+  "fps": 24,
+  "frames": 682,
+  "scenes": [
+    {
+      "title": "Sunlight and leaves",
+      "image": "sunlight-and-leaves-diagram-concept.png",
+      "text": "Let us start with sunlight! My leaves capture light energy. Think of them as tiny kitchens powered by the sun. Sunlight is not my food. Its energy helps my leaves make sugar.",
+      "position": [
+        650,
+        190
+      ],
+      "speaker": "Tree",
+      "start": 1,
+      "duration": 10.774063,
+      "file": "audio/00-tree.wav",
+      "frames": 319,
+      "scene_start": 0,
+      "audio_sha256": "2faed10c47c9703132c0b3c01d6794249c914cf42ef443cc6e5455732cbee7ff"
+    },
+    {
+      "title": "Water from roots",
+      "image": "water-from-roots-diagram-concept.png",
+      "text": "Next comes water! My roots absorb water from the soil. Tiny pathways carry it up my trunk and branches to my leaves. Now we have sunlight and water. Next, we will discover what else my leaf kitchen needs!",
+      "position": [
+        520,
+        650
+      ],
+      "speaker": "Tree",
+      "start": 14.291666666666666,
+      "duration": 12.620063,
+      "file": "audio/01-tree.wav",
+      "frames": 363,
+      "scene_start": 13.291666666666666,
+      "audio_sha256": "805c33632496fa53d785d67dc4aa3f2a7fa7adacb3824cdc29cb65f55f52ad22"
+    }
+  ],
+  "voice_notice": "Local Piper lessac synthetic preview; same model family as V9. Historic continuation pitch settings are not retained; voice timbre needs listening approval."
+}

@@ -234,7 +234,7 @@ def breeze_frame(patch, mask, seconds, phase):
     return frame
 
 
-def create_breeze_video(path, log, base, box, total_frames, phase):
+def create_breeze_video(path, log, base, box, total_frames, phase, start_seconds=0):
     """Flutter small leaf clusters, keeping trunks, characters and insets fixed."""
     patch = base.crop(box).convert("RGBA")
     width, height = patch.size
@@ -252,7 +252,8 @@ def create_breeze_video(path, log, base, box, total_frames, phase):
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=file, stderr=subprocess.STDOUT)
         try:
             for frame in range(total_frames):
-                process.stdin.write(breeze_frame(patch, mask, frame / FPS, phase).tobytes())
+                process.stdin.write(breeze_frame(
+                    patch, mask, start_seconds + frame / FPS, phase).tobytes())
             process.stdin.close()
         except BaseException:
             process.stdin.close()
@@ -262,7 +263,7 @@ def create_breeze_video(path, log, base, box, total_frames, phase):
             raise RuntimeError(f"Breeze animation encoding failed; see {log}")
 
 
-def create_nature_video(path, log, base, total_frames):
+def create_nature_video(path, log, base, total_frames, start_seconds=0):
     """Animate only the waterfall patch and small birds above the distant mountains."""
     water = base.crop(WATER_BOX).convert("RGBA")
     width, height = water.size
@@ -279,7 +280,7 @@ def create_nature_video(path, log, base, total_frames):
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=file, stderr=subprocess.STDOUT)
         try:
             for frame in range(total_frames):
-                seconds = frame / FPS
+                seconds = start_seconds + frame / FPS
                 canvas = Image.new("RGBA", canvas_size)
                 mesh = []
                 for y in range(0, height, 5):

@@ -3,6 +3,22 @@ FOREST STORY - SELF-CONTAINED EDITABLE PROJECT
 Viaan is the older brother in blue; Yuvaan is the younger brother in orange.
 The voices are synthetic preview performances.
 
+LATEST SELF-CONTAINED PACKAGE: V12
+
+  renders/forest-brothers-self-contained-v12/delivery/video.mp4
+
+Keep the entire forest-brothers-self-contained-v12 folder. It includes all
+editable retained inputs, minimal source media, scripts and its own README.
+Its video frames and audio match V11; an independent rebuild was verified
+without accessing older V9, V10 or V11 render folders.
+
+Those three older sibling render folders are now safe to delete after backing
+up V12. Do not delete V12's internal sources/, inputs/ or opening-project/.
+No older folders have been deleted automatically.
+
+Rebuild using only V12:
+  python3 renders/forest-brothers-self-contained-v12/script/rebuild_v12.py --output renders/forest-brothers-self-contained-v12/rebuilt-delivery
+
 RENDER
 
 From this folder, run:
@@ -16,6 +32,46 @@ license. On the current machine:
 The default new video is renders/forest-brothers-lowered-eyes-v9/video.mp4.
 An output folder must not already exist. For subsequent versions:
   python3 script/create_complete_forest_story.py --output renders/another-version
+
+TWO-SCENE EXTENSION
+
+New full video:
+  renders/forest-brothers-two-scenes-v10-final/video.mp4
+
+This adds sunlight-and-leaves and water-from-roots lessons after V9. V9's
+encoded video frames are copied unchanged, not overwritten or re-rendered.
+The approved forest, boys, tree face, names and subtitle styling are retained.
+Water, flying birds and leaf breeze continue using the original global time;
+only isolated teaching insets dissolve between the two new scenes.
+
+Rebuild into a new output folder:
+  python3 script/append_two_forest_scenes.py --output renders/another-extension
+
+inputs/part2/ retains local preview WAVs, lip-sync cues, cropped diagrams and
+the two-scene script/timing manifest. Rebuilding needs V9's retained render
+and the packaged inputs, Pillow, FFmpeg and FFprobe. No voice model is needed.
+The optional --prepare generates new inputs using local Piper and Rhubarb,
+and refuses to replace an existing inputs folder. Use --inputs to select a
+new folder. New speech uses the retained Lessac model family; historic
+continuation pitch parameters were not preserved, so timbre needs listening
+approval. New sentence subtitle timing is estimated within measured WAVs.
+
+FACE-SIDE CORRECTION
+
+Latest face-corrected full video:
+  renders/forest-brothers-face-side-v11/video.mp4
+
+Only a feathered screen-left cheek/bark region is restored from the original
+artwork, including the original gradual face reveal. V10 remains untouched.
+Eyes, mouth animation, audio, scene timing, birds, water, breeze, characters
+and subtitles are retained. Lossless H.264 makes this file larger than V10.
+
+Rebuild into a new output folder:
+  python3 script/correct_face_side.py --output renders/another-face-correction
+
+Keep the V10 render, V9's images/opening-last-frame.png and inputs/opening.mp4
+for reproduction. The correction mask, patch video and provenance manifest
+are retained alongside the new video.
 
 No old outputs/, sibling image folder, src/, network service, voice model or
 Rhubarb installation is needed for this complete-story render. Recorded local
