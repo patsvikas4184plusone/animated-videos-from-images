@@ -594,6 +594,9 @@ def main():
         ]
         subtitles.extend({**line, "start": line["start"] + OPENING_FRAMES / FPS - CONTINUATION_TRIM}
                          for line in data["dialogue"])
+        for line in subtitles:
+            line["text"] = line["text"].replace(
+                "Leaves, trunk and roots!", "Leaves, trunk, and roots!")
         subtitle_path = output / "dialogue.srt"
         subtitle_path.write_text("\n".join(
             f"{index}\n{srt_time(line['start'])} --> {srt_time(line['start'] + line['duration'])}\n"

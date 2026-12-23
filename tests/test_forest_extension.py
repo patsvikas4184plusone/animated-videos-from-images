@@ -15,6 +15,14 @@ sys.path.pop(0)
 
 
 class ForestExtensionTests(unittest.TestCase):
+    def test_gaze_follows_inset_appearance(self):
+        scenes = [{"scene_start": .5}, {"scene_start": 13.2916666667}]
+        self.assertEqual(extension.head_angle(.5, scenes), 12)
+        self.assertEqual(extension.head_angle(.85, scenes), 12)
+        self.assertEqual(extension.head_angle(1.6, scenes), 0)
+        self.assertEqual(extension.head_angle(13.3, scenes), 0)
+        self.assertEqual(extension.head_angle(14.4, scenes), 32)
+
     def test_sentence_slots_cover_speech_without_crossing_scene_boundaries(self):
         scenes = [{"speaker": "Tree", "text": "Sunlight helps! Water travels up.",
                    "start": 1, "duration": 6},

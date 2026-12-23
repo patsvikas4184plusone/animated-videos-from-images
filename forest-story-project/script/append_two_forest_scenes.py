@@ -80,6 +80,37 @@ def write_subtitles(path, lines):
         for index, line in enumerate(lines)), encoding="utf-8")
 
 
+def head_angle(seconds, scenes):
+    leaf_start = scenes[0]["scene_start"] + .35
+    roots_start = scenes[1]["scene_start"] + .35
+    if seconds < leaf_start:
+        return 12
+    if seconds < roots_start:
+        return round(12 * (1 - min((seconds - leaf_start) / .75, 1)))
+    return round(32 * min((seconds - roots_start) / .75, 1))
+
+
+def make_head_reactions(path, log, base, forest, scenes, frames):
+    box = (870, 600, 1146, 810)
+    poses = {degrees: story.tilt_boys(base, forest, degrees).crop(box).tobytes()
+             for degrees in range(33)}
+    command = ["ffmpeg", "-v", "error", "-nostdin", "-n", "-f", "rawvideo",
+               "-pixel_format", "rgb24", "-video_size", "276x210", "-framerate", "24",
+               "-i", "pipe:0", "-an", "-c:v", "libx264", "-crf", "0", str(path)]
+    with log.open("w") as file:
+        process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=file, stderr=file)
+        try:
+            for frame in range(frames):
+                seconds = frame / story.FPS
+                degrees = head_angle(seconds, scenes)
+                process.stdin.write(poses[degrees])
+        finally:
+            process.stdin.close()
+            status = process.wait()
+        if status:
+            raise RuntimeError(f"Head reaction render failed: {log}")
+
+
 def prepare(inputs, artwork, model, rhubarb):
     """Package local preview speech, alignment and isolated teaching diagrams."""
     for path in [model, Path(str(model) + ".json"), rhubarb,
@@ -194,6 +225,8 @@ def render(source, inputs, output):
     # The existing helper adds CONTINUATION_TRIM; cancel it for this local timeline.
     story.make_mouth_video(output / "mouth/speech.mov", output / "logs/mouth.log",
                            variants, -story.CONTINUATION_TRIM, frames, cues)
+    make_head_reactions(output / "mouth/heads.mp4", output / "logs/heads.log",
+                        base, forest, data["scenes"], frames)
     story.create_nature_video(output / "mouth/nature.mov", output / "logs/nature.log",
                               nature_base, frames, start_seconds=offset)
     for index, box in enumerate(story.BREEZE_BOXES):
@@ -216,10 +249,12 @@ def render(source, inputs, output):
     for index in range(2):
         command += ["-loop", "1", "-framerate", "24", "-i",
                     str(inputs / "images" / f"{index:02}.png")]
-    command += ["-loop", "1", "-framerate", "24", "-i", str(output / "images/seam.png")]
+    command += ["-loop", "1", "-framerate", "24", "-i", str(output / "images/seam.png"),
+                "-i", str(output / "mouth/heads.mp4")]
     filters = [f"[0:v][1:v]overlay={mouth_position[0]}:{mouth_position[1]}:"
                "shortest=1[face]",
-               "[face][2:v]overlay=1100:0:shortest=1[nature]"]
+               "[face][8:v]overlay=870:600:shortest=1[heads]",
+               "[heads][2:v]overlay=1100:0:shortest=1[nature]"]
     current = "nature"
     for index, box in enumerate(story.BREEZE_BOXES):
         label = f"breeze{index}"

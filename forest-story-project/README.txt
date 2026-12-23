@@ -5,6 +5,19 @@ The voices are synthetic preview performances.
 
 LATEST SELF-CONTAINED PACKAGE: V12
 
+LATEST CONSISTENT-INSET VIDEO: V13
+  renders/forest-brothers-consistent-insets-v13/video.mp4
+
+V13 uses the same 282x192 framed rectangles for the new leaf and roots lessons
+as the earlier insets, with edge-to-edge image content. The new leaves inset
+begins at 69.125 seconds; head reactions start 0.35 seconds after each inset.
+Roots are placed at (520,800), 150 pixels lower than V12. The boys gently
+lower their heads toward it. Earlier subtitle punctuation is rebuilt, and the
+screen-left cheek correction and compatible H.264 High encoding are retained.
+
+Reproduce from retained V12 inputs into a new output folder:
+  python3 script/create_consistent_v13.py --output renders/another-consistent-video
+
   renders/forest-brothers-self-contained-v12/delivery/video-compatible.mp4
 
 For downloaded playback, use videos/video-compatible.mp4. It retains the face
