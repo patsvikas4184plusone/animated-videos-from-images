@@ -1,4 +1,4 @@
-"""Create a voiced photosynthesis preview using offline synthetic voices."""
+"""Create a photosynthesis preview with optional offline synthetic voices."""
 
 import argparse
 import array
@@ -94,6 +94,17 @@ def synthesize_dialogue(output):
     return timeline
 
 
+def existing_timeline():
+    source = ASSETS / "preview-voiced"
+    timeline = json.loads((source / "timeline.json").read_text(encoding="utf-8"))
+    for entry in timeline:
+        with wave.open(str(source / entry["audio"]), "rb") as voice:
+            if (voice.getnchannels(), voice.getsampwidth(), voice.getframerate()) != (1, 2, 22050):
+                raise ValueError(f"Unexpected audio format: {entry['audio']}")
+            entry["samples"] = voice.readframes(voice.getnframes())
+    return timeline
+
+
 def mouth_shape(samples, frame):
     start = round(frame * 22050 / FPS) * 2
     end = round((frame + 1) * 22050 / FPS) * 2
@@ -110,9 +121,9 @@ def mouth_shape(samples, frame):
     return "C" if level < 2300 else "D"
 
 
-def make_preview(output):
+def make_preview(output, silent=False):
     output.mkdir(parents=True, exist_ok=False)
-    timeline = synthesize_dialogue(output)
+    timeline = existing_timeline() if silent else synthesize_dialogue(output)
     sprite_sheet = Image.open(ASSETS / "overlay-sprites.png").convert("RGBA")
     sprites = {name: sprite_sheet.crop(box) for name, box in SPRITES.items()}
     for name, sprite in sprites.items():
@@ -135,20 +146,21 @@ def make_preview(output):
               for name, im in mouths.items()}
     mouth_position = tuple(value // 2 for value in mouth_position)
     font = ImageFont.truetype(str(story.FONT), 21)
-    label_font = ImageFont.truetype(str(story.FONT), 22)
-    diagrams = {
-        "kitchen": Image.open(ASSETS / "leaf-kitchen.png").convert("RGBA"),
-        "sun": Image.open(ASSETS / "sunlight-and-leaves.png").convert("RGBA"),
-        "water": Image.open(ASSETS / "water-from-roots.png").convert("RGBA"),
-        "oxygen": Image.open(ASSETS / "gift-to-the-air.png").convert("RGBA"),
+    label_font = ImageFont.truetype(str(story.FONT), 18)
+    crops = {
+        "kitchen": ("leaf-kitchen.png", (280, 180, 1250, 863)),
+        "water": ("water-from-roots.png", (150, 545, 1080, 935)),
+        "oxygen": ("gift-to-the-air.png", (880, 50, 1620, 570)),
     }
-    # Crop the teaching content rather than replacing the established forest and characters.
-    diagrams = {
-        "kitchen": diagrams["kitchen"].crop((180, 0, 1320, 940)),
-        "sun": diagrams["sun"].crop((950, 30, 1510, 590)),
-        "water": diagrams["water"].crop((150, 500, 1080, 935)),
-        "oxygen": diagrams["oxygen"].crop((920, 30, 1640, 600)),
-    }
+    insets = {}
+    for name, (filename, bounds) in crops.items():
+        with Image.open(ASSETS / filename) as source:
+            content = ImageOps.fit(source.convert("RGBA").crop(bounds), (318, 224),
+                                   method=Image.Resampling.LANCZOS)
+        panel = Image.new("RGBA", (324, 230), (255, 252, 235, 255))
+        panel.alpha_composite(content, (3, 3))
+        insets[name] = panel
+        panel.save(output / f"inset-{name}.png")
     command = [
         "ffmpeg", "-v", "error", "-nostdin", "-n", "-f", "rawvideo",
         "-pixel_format", "rgb24", "-video_size", "960x540", "-framerate", str(FPS),
@@ -178,31 +190,27 @@ def make_preview(output):
                     elif scene == "result":
                         diagram = "kitchen" if seconds < duration * .7 else "oxygen"
                     else:
-                        diagram = scene
-                    panel = Image.new("RGBA", (324, 230), (255, 252, 235, 240))
-                    content = ImageOps.contain(
-                        diagrams[diagram], (312, 218), method=Image.Resampling.LANCZOS)
-                    panel.alpha_composite(content, ((324 - content.width) // 2,
-                                                    (230 - content.height) // 2))
-                    image.alpha_composite(panel, (PANEL_X, PANEL_Y))
+                        diagram = "kitchen"
+                    panel = insets[diagram].copy()
                     if scene == "sun":
-                        overlay(image, sprites["sun"], (PANEL_X + 70, PANEL_Y + 10), (160, 140), .5 + phase * .3)
+                        overlay(panel, sprites["sun"], (104, 35), (45, 40), .12 + phase * .08)
                     if scene == "ingredients":
                         if seconds < duration / 3:
-                            overlay(image, sprites["water"], (PANEL_X + 90, PANEL_Y + 100 - int(phase * 20)), (85, 100), .8)
+                            overlay(panel, sprites["water"], (135, 120 - int(phase * 8)), (40, 45), .35)
                         elif seconds < duration * 2 / 3:
-                            overlay(image, sprites["in"], (PANEL_X + 40 + int(phase * 12), PANEL_Y + 75), (100, 100), .8)
-                            ImageDraw.Draw(image).text((PANEL_X + 70, PANEL_Y + 35), "CO₂ IN", font=label_font, fill="white",
-                                                       stroke_width=2, stroke_fill="#134b6c")
+                            overlay(panel, sprites["in"], (70 + int(phase * 5), 82), (38, 38), .3)
                         else:
-                            overlay(image, sprites["chlorophyll"], (PANEL_X + 100, PANEL_Y + 60), (125, 125), .4 + phase * .3)
-                            ImageDraw.Draw(image).text((PANEL_X + 80, PANEL_Y + 180), "CHLOROPHYLL", font=label_font, fill="white",
-                                                       stroke_width=2, stroke_fill="#174b20")
+                            overlay(panel, sprites["chlorophyll"], (152, 100), (48, 48), .15 + phase * .1)
+                            draw = ImageDraw.Draw(panel)
+                            draw.rounded_rectangle((84, 196, 240, 224), radius=5, fill=(19, 78, 35, 230))
+                            draw.text((90, 200), "CHLOROPHYLL", font=label_font, fill="white",
+                                      stroke_width=1, stroke_fill="#174b20")
                     if scene == "result":
                         if seconds < duration * .7:
-                            overlay(image, sprites["sugar"], (PANEL_X + 140, PANEL_Y + 75 + int(phase * 22)), (90, 90), .8)
+                            overlay(panel, sprites["sugar"], (150, 130 + int(phase * 6)), (35, 35), .3)
                         else:
-                            overlay(image, sprites["out"], (PANEL_X + 150 + int(phase * 15), PANEL_Y + 65), (110, 110), .8)
+                            overlay(panel, sprites["out"], (195 + int(phase * 5), 110), (38, 38), .3)
+                    image.alpha_composite(panel, (PANEL_X, PANEL_Y))
                 text_box(image, f"{speaker}: {dialogue}", font)
                 process.stdin.write(image.convert("RGB").tobytes())
     finally:
@@ -210,23 +218,28 @@ def make_preview(output):
         status = process.wait()
     if status:
         raise RuntimeError(f"FFmpeg exited with status {status}")
-    subprocess.run([
-        "ffmpeg", "-v", "error", "-nostdin", "-n",
-        "-i", str(output / "visual-only.mp4"), "-i", str(output / "dialogue.wav"),
-        "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
-        "-b:a", "160k", "-movflags", "+faststart", str(output / "voiced-preview.mp4"),
-    ], check=True)
+    if not silent:
+        subprocess.run([
+            "ffmpeg", "-v", "error", "-nostdin", "-n",
+            "-i", str(output / "visual-only.mp4"), "-i", str(output / "dialogue.wav"),
+            "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
+            "-b:a", "160k", "-movflags", "+faststart", str(output / "voiced-preview.mp4"),
+        ], check=True)
     (output / "timeline.json").write_text(json.dumps([
-        {key: value for key, value in entry.items() if key != "samples"} for entry in timeline
+        {key: value for key, value in entry.items()
+         if key != "samples" and (not silent or key != "audio")} for entry in timeline
     ], indent=2) + "\n", encoding="utf-8")
-    print(output / "voiced-preview.mp4")
+    print(output / ("visual-only.mp4" if silent else "voiced-preview.mp4"))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True,
                         help="New directory for the voiced preview and extracted sprites")
-    make_preview(parser.parse_args().output.resolve())
+    parser.add_argument("--silent", action="store_true",
+                        help="Render without audio using the retained dialogue timing")
+    args = parser.parse_args()
+    make_preview(args.output.resolve(), args.silent)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,58 @@
+[
+  {
+    "speaker": "Viaan",
+    "dialogue": "Tree, how do you make your own food?",
+    "scene": "question",
+    "duration": 2.84281179138322,
+    "frames": 78
+  },
+  {
+    "speaker": "Tree",
+    "dialogue": "I have a wonderful little kitchen inside my leaves!",
+    "scene": "kitchen",
+    "duration": 3.4156462585034015,
+    "frames": 92
+  },
+  {
+    "speaker": "Yuvaan",
+    "dialogue": "A kitchen? But where's your stove?",
+    "scene": "stove",
+    "duration": 2.771700680272109,
+    "frames": 77
+  },
+  {
+    "speaker": "Tree",
+    "dialogue": "Ha ha! I don't need a stove. I use sunlight!",
+    "scene": "sun",
+    "duration": 4.486757369614512,
+    "frames": 118
+  },
+  {
+    "speaker": "Viaan",
+    "dialogue": "Sunlight? Can sunlight make food?",
+    "scene": "question",
+    "duration": 2.9740589569160996,
+    "frames": 81
+  },
+  {
+    "speaker": "Tree",
+    "dialogue": "Not by itself! My roots collect water, my leaves take in carbon dioxide from the air, and a green pigment called chlorophyll captures sunlight.",
+    "scene": "ingredients",
+    "duration": 10.641814058956916,
+    "frames": 266
+  },
+  {
+    "speaker": "Yuvaan",
+    "dialogue": "And then what happens?",
+    "scene": "question",
+    "duration": 1.8872562358276643,
+    "frames": 55
+  },
+  {
+    "speaker": "Tree",
+    "dialogue": "With that light energy, I turn water and carbon dioxide into sugar, my food, and release oxygen into the air!",
+    "scene": "result",
+    "duration": 8.129614512471655,
+    "frames": 205
+  }
+]

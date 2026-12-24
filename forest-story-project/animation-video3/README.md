@@ -1,5 +1,12 @@
 # Photosynthesis visual preview
 
+`preview-illustrated/visual-only.mp4` is the latest silent draft. It keeps the
+original dialogue timing and forest scene, with thin-framed crops from the
+leaf-kitchen, roots, and oxygen illustrations. The matching `inset-*.png`
+images are retained in the same folder.
+
+`preview-focused/visual-only.mp4` is the earlier isolated-leaf draft.
+
 `preview-voiced/voiced-preview.mp4` is a standalone preview with offline
 eSpeak NG voices, a closer teaching inset, and upward head reactions. The tree
 mouth responds to the volume of its speech, not phonemes; visual transitions
@@ -26,6 +33,8 @@ eSpeak NG, then run from the project directory:
 python3 animation-video3/create_part3_visual_preview.py --output animation-video3/another-preview
 ```
 
-The output directory must not already exist. Individual generated WAVs,
+Add `--silent` to reuse the retained preview timing and produce a video
+without audio or requiring eSpeak NG. The output directory must not already exist.
+For voiced renders, individual generated WAVs,
 the combined dialogue, extracted sprites, and a timing manifest are retained
 alongside the video.
